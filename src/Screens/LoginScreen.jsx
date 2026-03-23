@@ -30,6 +30,7 @@ const LoginScreen = () => {
     <ScrollView style={Styles.container}>
 
       <View style={Styles.upperContainer}>
+        
         <Image source={require('../assets/SmallLogo.png')}
         style={Styles.smallLogo} />
 
