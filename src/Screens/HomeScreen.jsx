@@ -1,0 +1,347 @@
+import { View, Text, Image, TextInput, TouchableOpacity, FlatList, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import DonationCard from '../components/DonationCard';
+import { useNavigation } from '@react-navigation/native';
+
+const HomeScreen = () => {
+
+  const cryptoData = [
+    {
+      id: '1',
+      name: 'Bitcoin',
+      short: 'BTC',
+      value: '0.00014',
+      price: '$15',
+      icon: require('../assets/Bitcoin.png'),
+    },
+    {
+      id: '2',
+      name: 'Binance',
+      short: 'BNB',
+      value: '843.00',
+      price: '$8,291',
+      icon: require('../assets/Binance.png'),
+    },
+    {
+      id: '3',
+      name: 'Ethereum',
+      short: 'ETH',
+      value: '648.973',
+      price: '$28,291',
+      icon: require('../assets/Ethereum.png'),
+    },
+  ];
+
+ 
+
+
+
+  const [selected, setSelected] = useState('donor');
+  const Navigation = useNavigation();
+  
+
+
+  return (
+    <View style={Styles.container}>
+      <View style={Styles.upperArea}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: '8' }}>
+          <Image source={require('../assets/user.png')} />
+          <View style={Styles.leftContent}>
+            <Text style={{ fontSize: 11, fontWeight: 400, color: '#919191' }}>
+              Welcome
+            </Text>
+            <Text style={{ fontSize: 14, fontWeight: 700 }}>Emulo D.</Text>
+          </View>
+        </View>
+
+        <View style={Styles.rightContent}>
+          <Text style={{ fontSize: 11, fontWeight: 400, color: '#919191' }}>
+            View As
+          </Text>
+
+          <View style={Styles.toggleContainer}>
+            <TouchableOpacity
+              style={[
+                Styles.donorBtn,
+                selected === 'donor' && Styles.activeBtn,
+              ]}
+              onPress={() => setSelected('donor')}
+            >
+              <Text
+                style={[
+                  Styles.donorText,
+                  selected === 'donor' && Styles.activeText,
+                ]}
+              >
+                Donor
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                Styles.donorBtn,
+                selected === 'campaign' && Styles.activeBtn,
+              ]}
+              onPress={() => {setSelected('campaign')
+                Navigation.navigate('campaign')
+              }} 
+            >
+              <Text
+                style={[
+                  Styles.donorText,
+                  selected === 'campaign' && Styles.activeText,
+                ]}
+              >
+                campaign
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={Styles.bellIcon}>
+            <Image source={require('../assets/Bell.png')} />
+          </View>
+        </View>
+      </View>
+
+      
+      <View style={Styles.searchBar}>
+        <TextInput placeholder="Search campaign, donor and more..." />
+        <Image source={require('../assets/Search.png')} />
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false}> 
+      <View style={Styles.frame}>
+        <Image
+          source={require('../assets/frame.png')}
+          style={{ width: '100%', height: 160, marginTop: 10, borderRadius: 8 }}
+        />
+
+        <View style={Styles.frameContent}>
+          <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 14 }}>
+            Support a Cause That Matters
+          </Text>
+          <Text style={{ color: 'white', fontSize: 9 }}>
+            Discover campaigns that need your help today.
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          style={{
+            position: 'absolute',
+            bottom: 20,
+            right: 20,
+            backgroundColor: '#06BFD4',
+            paddingVertical: 8,
+            paddingHorizontal: 12,
+            borderRadius: 5,
+          }}
+        >
+          <Text style={{ color: 'white', fontSize: 10, fontWeight: '600' }}>
+            Donate Now
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={Styles.totalSpend}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', marginTop: 16 }}>
+          Total Spend Overview
+        </Text>
+
+        {/* <View style={{flexDirection:"row",gap:8, marginTop: 10}}>
+            <BitcoinCard />
+            <BitcoinCard />
+            <BitcoinCard />
+          </View> */}
+
+        <FlatList
+          data={cryptoData}
+          horizontal
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <View style={Styles.card}>
+              <View style={Styles.row}>
+                <Image source={item.icon} style={Styles.icon} />
+
+                <View>
+                  <Text style={Styles.title}>{item.name}</Text>
+                  <Text style={Styles.subtitle}>{item.short}</Text>
+                </View>
+              </View>
+
+              <Text style={Styles.amount}>{item.value}</Text>
+              <Text style={Styles.price}>{item.price}</Text>
+            </View>
+          )}
+        />
+
+
+      </View>
+
+          <View style={Styles.spendingDonation}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', marginTop: 16 }}>
+          Top 5 spending donations
+        </Text>
+
+        <DonationCard/>
+        <DonationCard/>
+        <DonationCard/>
+        <DonationCard/>
+        <DonationCard/>
+        <DonationCard/>
+
+
+
+      </View>
+      </ScrollView>
+
+    </View>
+  );
+};
+
+export default HomeScreen;
+
+const Styles = {
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+
+  leftContent: {
+    flexDirection: 'column',
+  },
+
+  upperArea: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    gap: 10,
+  
+  },
+
+  rightContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+
+  bellIcon: {
+    borderRadius: 50,
+    borderColor: '#cacbcb',
+    borderWidth: 0.5,
+    height: 38,
+    width: 38,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  searchBar: {
+    flexDirection: 'row',
+    height: 45,
+    borderColor: '#C3C3C3',
+    borderWidth: 0.5,
+    borderRadius: 25,
+    paddingHorizontal: 20,
+    marginTop: 20,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom:12,
+  },
+
+  toggleContainer: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: '#1E3A8A',
+    borderRadius: 30,
+    padding: 2,
+    alignSelf: 'center',
+    backgroundColor: '#1e3b8a18',
+  },
+  donorBtn: {
+    paddingVertical: 5,
+    paddingHorizontal: 8,
+    borderRadius: 25,
+  },
+
+  activeBtn: {
+    backgroundColor: '#1E3A8A',
+  },
+
+  donorText: {
+    color: '#2E4DA7',
+    fontWeight: '500',
+    fontSize: 12,
+  },
+
+  activeText: {
+    color: 'white',
+    fontSize: 12,
+  },
+
+  frame: {
+    position: 'relative',
+    gap: 20,
+  },
+
+  frameContent: {
+    position: 'absolute',
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    bottom: 12,
+  },
+
+card:{
+    width:140,
+    backgroundColor:"#fff",
+    padding:15,
+    borderRadius:12,
+    marginRight:10,
+    marginTop:14,
+  },
+
+  row:{
+    flexDirection:"row",
+    alignItems:"center",
+    marginBottom:15
+  },
+
+  icon:{
+    width:36,
+    height:36,
+    marginRight:10,
+    resizeMode:"contain",
+  },
+
+  title:{
+    fontSize:14,
+    fontWeight:"600"
+  },
+
+  subtitle:{
+    color:"#888",
+    fontSize:12
+  },
+
+  amount:{
+    fontSize:14,
+    fontWeight:"semibold"
+  },
+
+  price:{
+    color:"#888"
+  },
+
+  cardOne:{
+    width:350,
+    backgroundColor:"#fff",
+    padding:15,
+    borderRadius:12,
+    marginRight:10,
+    marginTop:14,
+  },
+
+    rowOne:{
+    flexDirection:"column",
+    alignItems:"center",
+    marginBottom:15
+  },
+
+};

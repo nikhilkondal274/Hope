@@ -1,0 +1,267 @@
+import { View, Image, Text, TextInput, TouchableOpacity,ScrollView, Alert } from 'react-native'
+import CheckBox from '@react-native-community/checkbox'
+import React, {useState} from 'react'
+import {useNavigation} from '@react-navigation/native'
+
+
+
+
+const LoginScreen = () => {
+
+  const [remember, setRemember] = useState(false)
+  const navigation = useNavigation()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  const handleLogin = () => {
+
+    if (email === "Admin" && password === "admin123"){
+      navigation.navigate('Navbar');
+    } else {
+      Alert.alert("Invalid Credentials");
+    }
+
+  }
+
+
+// const [showPassword, setShowPassword] = useState(false)
+
+  return (
+    <ScrollView style={Styles.container}>
+
+      <View style={Styles.upperContainer}>
+        <Image source={require('../assets/SmallLogo.png')}
+        style={Styles.smallLogo} />
+
+      <View>
+        <Text style={Styles.welcomeText}>Welcome to Hope!</Text>
+        <Text style={Styles.secondText}>Together, we can feed someone today.</Text>
+      </View>
+
+      </View>
+
+      <View style={Styles.loginContainer}>
+
+        <Text style={{marginBottom:20}}>Login</Text>
+
+        <TextInput
+          placeholder="Email"
+          style={Styles.input}
+          value={email}
+          onChangeText={setEmail}
+        />
+
+        <TextInput
+          placeholder="Password"
+          style={Styles.inputPass}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
+        {/* <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+    <Image
+      source={require('../assets/eye.png')}
+      style={Styles.eyeIcon}
+    />
+  </TouchableOpacity> */}
+
+        <View style={Styles.forgotPass}>
+
+        <View style={Styles.checkboxContainer}>
+          <CheckBox 
+          value={remember}
+          onValueChange={setRemember}
+          tintColors={{ true: "#1E3A8A", false: "gray" }}/>
+
+        <Text style={{color: '#212121', fontSize:14}}>Remember me</Text>
+        
+        </View>
+        <Text style={{color: '#1E3A8A', fontSize:14}}>Forgot Password?</Text>
+      </View>
+
+      <TouchableOpacity style={Styles.continueBtn} onPress={handleLogin} >
+        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1, marginHorizontal:'120'}}>CONTINUE</Text>
+      </TouchableOpacity>
+
+      </View>
+
+
+
+      <View style={Styles.containerLine}>
+      
+      <View style={Styles.line} />
+
+      <Text style={Styles.text}>Or</Text>
+
+      <View style={Styles.line} />
+
+    </View>
+
+    <View style={Styles.btnContainer}>
+
+          <TouchableOpacity style={Styles.googleBtn}>
+            <Image source={require('../assets/google.png')} Style={{width:18, height:18}} />
+        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={Styles.googleBtn}>
+            <Image source={require('../assets/apple.png')} Style={{width:18, height:18}} />
+        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
+      </TouchableOpacity>
+
+     
+
+    </View>
+
+    <View style={{flexDirection:'row', justifyContent:'center', marginTop:30, marginBottom:20}}>
+      <Text style={Styles.normalText}>New User? </Text>
+
+      <TouchableOpacity onPress={() => navigation.navigate ('SignupScreen')}>
+        <Text style={Styles.linkText}>SIGN UP HERE</Text>
+      </TouchableOpacity>
+    </View>
+
+
+
+     
+    </ScrollView>
+  )
+}
+
+export default LoginScreen
+
+const Styles = {
+
+  container: {
+    flex: 1,
+    
+  },
+
+  upperContainer: {
+    backgroundColor: '#1E3A8A',
+    height:'270',
+    width:'390',
+    paddingTop:20,
+  },
+
+  smallLogo:{
+    marginTop:50,
+    marginLeft: 20,
+
+  },
+
+  welcomeText: {
+    color: 'white',
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginTop: 15,
+    marginLeft: 20,
+
+  },
+
+  secondText: {
+    color: 'white',
+    marginLeft: 20,
+    fontSize: 14,
+  },
+
+  input:{
+    height:50,
+    borderColor: '#C3C3C3',
+    borderWidth:0.5,
+    borderRadius: 5,
+    paddingHorizontal: 10,
+    marginBottom: 10,
+  },
+   inputPass:{
+    height:50,
+    borderColor: '#C3C3C3',
+    borderWidth:0.5,
+    borderRadius: 5,
+    paddingHorizontal: 10,
+    
+  },
+
+  loginContainer: {
+    padding: 20,
+  },
+
+  forgotPass: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+    alignItems: 'center',
+  },
+
+  checkboxContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  continueBtn:{
+    height:50,
+    width:320,
+    backgroundColor:'#000000',
+    marginTop:25,
+    borderRadius:5,
+    justifyContent:'center',
+    alignItem:'center',
+    
+    
+  },
+
+  containerLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop:8,
+    
+  },
+
+  line: {
+    flex: 1,
+    height: 0.5,
+    backgroundColor: '#dbdbdb',
+    marginHorizontal:20,
+  },
+
+  text: {
+    marginHorizontal: 5,
+    fontSize: 16,
+    color: '#505050'
+  },
+
+  googleBtn:{
+    height:50,
+    width:140,
+    borderColor: '#D4E1FF',
+    borderWidth:0.5,
+    borderRadius:50,
+    justifyContent:'center',
+    alignItems:'center',
+    flexDirection:'row',
+    gap:8,
+    
+  },
+
+  btnContainer:{
+    flexDirection:'row',
+    justifyContent:'center',
+    gap:20,
+    marginTop:20,
+  },
+
+   normalText:{
+    fontSize:14,
+    color:'#000'
+  },
+
+  linkText:{
+    fontSize:14,
+    fontWeight:'700',
+    textDecorationLine:'underline',
+    color:'#000'
+  }
+
+  
+
+}
