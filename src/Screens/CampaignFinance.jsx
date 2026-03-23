@@ -11,9 +11,12 @@ import BottomButton from '../components/BottomButton';
 const CampaignFinance = () => {
 
   const Navigation = useNavigation();
+
+  
   const [remember, setRemember] = useState(false)
 
   return (
+
 
     <View style={Styles.container}>
 

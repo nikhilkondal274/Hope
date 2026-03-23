@@ -22,7 +22,7 @@ const [loading, setLoading] = useState(false);
         <View >
 
       <Text style={{textAlign:"center",fontSize:14, paddingHorizontal:18, marginTop:20}}>
-        <Text style={{ fontWeight: "700"
+        <Text style={{ fontWeight: "700"   
          }}>Congratulations!</Text>
          {" "}Your campaign has been successfully submitted and is now under review. You will be notified once the review is complete.
         </Text>
