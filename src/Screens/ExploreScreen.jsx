@@ -39,6 +39,7 @@ const ExploreScreen = () => {
                     <TextInput placeholder="Search campaign..." />
                     <Image source={require('../assets/Search.png')} />
                   </View>
+                  
 
 
                 <View style={{flexDirection:"row",alignItems:"center", justifyContent:"space-between", marginTop:10}}>
