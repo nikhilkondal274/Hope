@@ -11,6 +11,7 @@ const StyleTabs = () => {
 
   return (
     <View style={{ marginTop:14, }}>
+      
     <FlatList
     style={{}}
     data={categories}
