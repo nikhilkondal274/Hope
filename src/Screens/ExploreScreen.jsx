@@ -1,6 +1,8 @@
 import { View, Text, TouchableOpacity, Image, TextInput } from 'react-native'
 import React from 'react'
-import Icon from '../assets/calendar.svg';
+import Icon from '../assets/calendar.svg'
+import StyleTabs from '../components/StyleTabs' 
+import CampaignList from '../components/CampaignList'
 
 const ExploreScreen = () => {
   return (
@@ -51,7 +53,10 @@ const ExploreScreen = () => {
 
                   </View>
 
+                  <StyleTabs/>
 
+                  
+                  <CampaignList/>
             
 
             
@@ -66,8 +71,7 @@ const Styles = {
 
 container:{
 
-  flex:1,
-  padding:20
+  flex:1,  padding:20
   
   },
 
