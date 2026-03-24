@@ -5,6 +5,7 @@ const DonationScreen = () => {
   return (
     <View>
       <Text>DonationScreen</Text>
+      <Text>DonationScreen</Text>
     </View>
   )
 }
