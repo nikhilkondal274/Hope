@@ -41,6 +41,27 @@ const DATA = [
     progress: 82,
     image: require("../assets/newboy.png"),
   },
+    {
+    id: '6',
+    title: 'Awareness of ecosystem',
+    subtitle: "Join our NGO in preserving nature's balance...",
+    progress: 82,
+    image: require("../assets/newboy.png"),
+  },
+    {
+    id: '7',
+    title: 'Awareness of ecosystem',
+    subtitle: "Join our NGO in preserving nature's balance...",
+    progress: 82,
+    image: require("../assets/newboy.png"),
+  },
+    {
+    id: '8',
+    title: 'Awareness of ecosystem',
+    subtitle: "Join our NGO in preserving nature's balance...",
+    progress: 82,
+    image: require("../assets/newboy.png"),
+  },
 ];
 
 
@@ -86,19 +107,17 @@ const CampaignList = () => {
   );
 
   return (
-    <ScrollView
-    showsVerticalScrollIndicator={false}
-    contentContainerStyle={{paddingBottom:60}}  
-    >
-    <View style={{marginTop:14}}>
+    
+    <View style={{marginTop:14, flex: 1,}}>
       <FlatList
         data={DATA}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        
       />
     </View>
-    </ScrollView>
+   
   );
 
 }
@@ -107,7 +126,7 @@ export default CampaignList
 
 const Styles = {
   card: {
-    
+     height:95,
     flexDirection: 'row',
     backgroundColor: '#F5F7FB',
     padding: 8,
