@@ -116,7 +116,8 @@ const CampaignList = () => {
         showsVerticalScrollIndicator={false}
         
       />
-    </View>
+    </View> 
+    
    
   );
 
