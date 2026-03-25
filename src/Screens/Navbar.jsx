@@ -39,23 +39,23 @@ export default function Navbar() {
 
           let icon;
 
-          if(route.name === "HomeScreen"){
+          if(route.name === "Home"){
             icon = require("../assets/Home.png");
           }
 
-          if(route.name === "ExploreScreen"){
+          if(route.name === "Explore"){
             icon = require("../assets/Search1.png");
           }
 
-          if(route.name === "DonationScreen"){
+          if(route.name === "Donation"){
             icon = require("../assets/donation.png");
           }
 
-          if(route.name === "NotificationScreen"){
+          if(route.name === "Notification"){
             icon = require("../assets/Bell.png");
           }
 
-          if(route.name === "ProfileScreen"){
+          if(route.name === "Profile"){
             icon = require("../assets/profile.png");
           }
 
@@ -69,11 +69,11 @@ export default function Navbar() {
     
     >
 
-      <Tab.Screen name="HomeScreen" component={HomeScreen} />
-      <Tab.Screen name="ExploreScreen" component={ExploreScreen} />
-      <Tab.Screen name="DonationScreen" component={DonationScreen} />
-      <Tab.Screen name="NotificationScreen" component={NotificationScreen} />
-      <Tab.Screen name="ProfileScreen" component={ProfileScreen} />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Explore" component={ExploreScreen} />
+      <Tab.Screen name="Donation" component={DonationScreen} />
+      <Tab.Screen name="Notification" component={NotificationScreen} />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
        
 
     </Tab.Navigator>

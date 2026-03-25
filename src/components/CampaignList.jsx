@@ -117,11 +117,11 @@ const CampaignList = () => {
         
       />
     </View> 
-    
+
    
   );
 
-}
+} 
 
 export default CampaignList
 
@@ -135,7 +135,7 @@ const Styles = {
     marginBottom: 8,
     alignItems: 'center',
 
-    elevation: 1.5, // Android shadow
+    elevation: 1.5, 
   },
 
 
