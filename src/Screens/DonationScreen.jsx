@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, Image, TextInput } from 'react-native';
 import React from 'react';
 import Icon from '../assets/calendar.svg'
+import DonationCard from '../components/DonationCard';
 
 const DonationScreen = () => {
   return (
@@ -48,6 +49,14 @@ const DonationScreen = () => {
                           <Text>Filter by date</Text>
                         </View>
       
+                        </View>
+
+                        <View>
+                          <DonationCard/>
+                          <DonationCard/>
+                          <DonationCard/>
+                          <DonationCard/>
+                          <DonationCard/>
                         </View>
 
     </View>
