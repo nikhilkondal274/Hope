@@ -65,7 +65,7 @@ const DATA = [
 ];
 
 
-const CampaignList = () => {
+const CampaignList = () => { 
 
 
   const renderItem = ({ item }) => (

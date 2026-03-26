@@ -1,7 +1,8 @@
-import { View, Text, TouchableOpacity, Image, TextInput } from 'react-native';
+import { View, Text, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
 import React from 'react';
 import Icon from '../assets/calendar.svg'
 import DonationCard from '../components/DonationCard';
+
 
 const DonationScreen = () => {
   return (
@@ -39,7 +40,7 @@ const DonationScreen = () => {
         <Image source={require('../assets/Search.png')} />
       </View>
 
-      <View style={{flexDirection:"row",alignItems:"center", justifyContent:"space-between", marginTop:10}}>
+      <View style={{flexDirection:"row",alignItems:"center", justifyContent:"space-between", marginTop:10,paddingBottom:10}}>
                         <View>
                           <Text style={{fontSize:16}}>All Donations (10)</Text>
                         </View>
@@ -51,13 +52,18 @@ const DonationScreen = () => {
       
                         </View>
 
-                        <View>
+                        <ScrollView 
+                        showsVerticalScrollIndicator={false}
+                        >
                           <DonationCard/>
                           <DonationCard/>
                           <DonationCard/>
                           <DonationCard/>
                           <DonationCard/>
-                        </View>
+                          <DonationCard/>
+                          <DonationCard/>
+                          <DonationCard/>
+                        </ScrollView>
 
     </View>
 
