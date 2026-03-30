@@ -3,9 +3,9 @@ import LikeIcon from '../assets/like.svg';
 import StopWatchIcon from '../assets/StopWatch.svg';
 import RingBellIcon from '../assets/RingBell.svg';
 import TrophyIcon from '../assets/Trophy.svg';
-import Icon from 'react-native-vector-icons/Feather';
 
 import React from 'react'
+import { useNavigation } from '@react-navigation/native';
 
 
 const Notification = [
@@ -80,6 +80,8 @@ const Notification = [
 
 const NotificationScreen = () => {
 
+  const navigation = useNavigation();
+
 
 const renderItem = ({item}) => {
   const Icon = item.icon; 
@@ -88,7 +90,7 @@ return(
   <View style={Styles.card}>
 
     <View style={Styles.borderImage}>
-    {Icon && <Icon width={18} height={18}/>}
+    {Icon && <Icon width={16} height={16}/>}
   </View>
 
     <View style={Styles.titleArea}>
@@ -115,7 +117,7 @@ return(
       
       <View style={Styles.AddCampaign}>
                     <TouchableOpacity
-                      onPress={() => Navigation.goBack()}
+                      onPress={() => navigation.goBack()}
                       style={{
                         height: 38,
                         width: 38,

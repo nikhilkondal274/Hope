@@ -32,7 +32,7 @@ const ProfileScreen = () => {
 
                         <ScrollView
                         showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{paddingBottom:100}}
+                        contentContainerStyle={{paddingBottom:150}}
                         >
 
                         <View style={Styles.profileArea}>

@@ -19,6 +19,7 @@ import CampaignFinance from './src/Screens/CampaignFinance'
 import CampaignDisconnectWallet from './src/Screens/CampaignDisconnectWallet'
 import CampaignDetail from './src/Screens/CampaignDetail'
 import ThankYouScreen from './src/Screens/ThankYouScreen'
+import NotificationScreen from './src/Screens/NotificationScreen'
 
 
 const Stack = createNativeStackNavigator()
@@ -45,6 +46,7 @@ const App = () => {
        <Stack.Screen name="CampaignDisconnectWallet" component={CampaignDisconnectWallet}/>
        <Stack.Screen name="CampaignDetail" component={CampaignDetail}/>
        <Stack.Screen  name="ThankYouScreen" component={ThankYouScreen}/>
+       <Stack.Screen  name="NotificationScreen" component={NotificationScreen}/>
     
     
     </Stack.Navigator>

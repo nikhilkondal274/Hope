@@ -66,11 +66,11 @@ const Navbar2 = () => {
 
           if (route.name === 'Home') {
             icon = require('../assets/Home.png');
-          } else if (route.name === 'MyCampaignScreen') {
+          } else if (route.name === 'MyCampaign') {
             icon = require('../assets/MyCampaign.png');
           } else if (route.name === 'Notification') {
             icon = require('../assets/Notific.png');
-          } else if (route.name === 'UserProfile') {
+          } else if (route.name === 'User') {
             icon = require('../assets/profile.png');
           } else if (route.name === 'AddButton') {
             return null;
@@ -86,7 +86,7 @@ const Navbar2 = () => {
       })}
     >
       <Tab.Screen name="Home" component={Campaign} />
-      <Tab.Screen name="MyCampaignScreen" component={MyCampaignScreen} />
+      <Tab.Screen name="MyCampaign" component={MyCampaignScreen} />
 
       <Tab.Screen
         name="AddButton"
@@ -94,7 +94,7 @@ const Navbar2 = () => {
         options={{ tabBarButton: props => <CustomAddButton {...props} /> }}
       />
       <Tab.Screen name="Notification" component={Notification2} />
-      <Tab.Screen name="UserProfile" component={UserProfile} />
+      <Tab.Screen name="User" component={UserProfile} />
     </Tab.Navigator>
   );
 };

@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 
 const HomeHead = () => {
 
-  const [selected, setSelected] = useState('donor');
+  const [selected, setSelected] = useState('campaign');
   const Navigation = useNavigation();
 
   return (
