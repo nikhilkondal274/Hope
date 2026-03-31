@@ -100,7 +100,7 @@ const CampaignList = () => {
         
       </View>
 
-       <Icon height={15} width={15} color="#1E3A8A" style={{marginTop:"auto", marginLeft:14}} />
+     
 
       
     </View>
