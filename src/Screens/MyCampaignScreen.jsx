@@ -45,7 +45,7 @@ const MyCampaignScreen = () => {
   )
 }
 
-export default MyCampaignScreen
+export default MyCampaignScreen;
 
 const Styles = {
 

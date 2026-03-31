@@ -1,6 +1,7 @@
-import { View, Text,Image, FlatList, ScrollView } from 'react-native'
+import { View, Text,Image, FlatList, ScrollView, TouchableOpacity } from 'react-native'
 import React from 'react'
 import Icon from '../assets/edit.svg'
+import { useNavigation } from '@react-navigation/native';
 
 
 
@@ -65,11 +66,14 @@ const DATA = [
 ];
 
 
-const CampaignList = () => { 
 
+
+const CampaignList = ({ onCardPress }) => { 
+
+const navigation = useNavigation();
 
   const renderItem = ({ item }) => (
-    <View style={Styles.card}>
+    <TouchableOpacity item={item} onPress={() => onCardPress(item)} style={Styles.card}>
       <Image source={
         typeof item.image === 'string'
         ?{uri: item.image}
@@ -103,7 +107,7 @@ const CampaignList = () => {
      
 
       
-    </View>
+    </TouchableOpacity>
   );
 
   return (

@@ -3,15 +3,18 @@ import React from 'react'
 import Icon from '../assets/calendar.svg'
 import StyleTabs from '../components/StyleTabs' 
 import CampaignList from '../components/CampaignList'
+import { useNavigation } from '@react-navigation/native';
 
 const ExploreScreen = () => {
+const navigation = useNavigation();
+
   return (
     <View style={Styles.container}>
       
 
       <View style={Styles.AddCampaign}>
               <TouchableOpacity
-                onPress={() => Navigation.goBack()}
+                onPress={() => navigation.goBack()}
                 style={{
                   height: 38,
                   width: 38,
@@ -57,7 +60,7 @@ const ExploreScreen = () => {
                   <StyleTabs/>
 
                   
-                  <CampaignList/>
+                  <CampaignList onCardPress={(item) => navigation.navigate("CampaignSingleDetails", { item })} />
             
 
             
