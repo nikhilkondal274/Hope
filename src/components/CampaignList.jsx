@@ -1,6 +1,5 @@
-import { View, Text,Image, FlatList, ScrollView, TouchableOpacity } from 'react-native'
+import { View, Text,Image, FlatList, TouchableOpacity } from 'react-native'
 import React from 'react'
-import Icon from '../assets/edit.svg'
 import { useNavigation } from '@react-navigation/native';
 
 
@@ -95,9 +94,7 @@ const navigation = useNavigation();
 
         <View style={Styles.progressBar}>
           <View
-            style={[Styles.progressFill, { width: `${item.progress}%` }]}
-
-          />
+            style={[Styles.progressFill, { width: `${item.progress}%` }]} />
           
          
         </View>

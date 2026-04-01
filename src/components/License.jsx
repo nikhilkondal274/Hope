@@ -1,5 +1,7 @@
 import { View, Text, Image } from 'react-native'
 import React from 'react'
+import NewPdf from '../assets/NewPdf.svg';
+import DownOne from '../assets/DownOne.svg';
 
 const License = () => {
   return (
@@ -11,18 +13,18 @@ const License = () => {
             <View style={Styles.pdfOne}>
                 <Text style={{color:"#808080"}}>License-1</Text>
                 <View style={{flexDirection:"row", alignItems:"center", marginTop:5}}>
-                    <Image source={require('../assets/pdf.png')}/>
+                    <NewPdf height={20} width={20}/>
                     <Text style={{marginLeft:15}}>Food_License_Document.pdf</Text>
-                    <Image source={require('../assets/downlod.png')} style={{marginLeft:"auto"}}/>
+                    <DownOne height={11} width={11} style={{marginLeft:"auto"}} />
                 </View>
             </View>
 
             <View style={Styles.pdfOne}>
                 <Text style={{color:"#808080"}}>License-2</Text>
                 <View style={{flexDirection:"row", alignItems:"center", marginTop:5}}>
-                    <Image source={require('../assets/pdf.png')}/>
+                    <NewPdf height={20} width={20}/>
                     <Text style={{marginLeft:15}}>NGO Agreement.pdf</Text>
-                    <Image source={require('../assets/downlod.png')} style={{marginLeft:"auto"}}/>
+                    <DownOne height={11} width={11} style={{marginLeft:"auto"}} />
                 </View>
             </View>
 

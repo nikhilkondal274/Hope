@@ -1,11 +1,19 @@
-import { View, Text, Image, ScrollView } from 'react-native'
+import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
 import BioData from '../components/BioData'
 import SocialMedia from '../components/SocialMedia'
 import License from '../components/License'
 import React from 'react'
+import BlueBell from '../assets/BlueBell.svg';
+import Setting from '../assets/Setting.svg';
+import { useNavigation } from '@react-navigation/native';
+import EdittBtn from '../assets/EdittBtn.svg';
+
 
 
 const ProfileScreen = () => {
+
+const navigation = useNavigation();
+
   return (
     <View style={Styles.container}>
                   <View style={Styles.AddCampaign}>
@@ -19,13 +27,14 @@ const ProfileScreen = () => {
 
                           <View style={{flexDirection:"row",gap:12}}>
 
-                            <View style={Styles.bellIcon}>
-                                      <Image source={require('../assets/Setti.png')} tintColor={"#1E3A8A"} />
-                                    </View>
+                            <TouchableOpacity onPress={() => navigation.navigate('SettingScreen') }  style={Styles.bellIcon}>
+                                      <Setting height={18} width={18} />
 
-                          <View style={Styles.bellIcon}>
-                                      <Image source={require('../assets/Bell.png')} tintColor={"#1E3A8A"} />
-                                    </View>
+                                    </TouchableOpacity>
+
+                          <TouchableOpacity style={Styles.bellIcon}>
+                                      <BlueBell height={18} width={18} />
+                                    </TouchableOpacity>
                         </View>
 
                         </View>
@@ -36,7 +45,11 @@ const ProfileScreen = () => {
                         >
 
                         <View style={Styles.profileArea}>
-                          <Image source={require('../assets/userDP.png')}/>
+
+                          <View>
+                          <Image source={require('../assets/userDP.png')} style={{position:'relative'}} />
+                          <TouchableOpacity onPress={()=> navigation.navigate ('EditAbleScreen')} style={Styles.editBtn}> <EdittBtn width={12} height={12} /> </TouchableOpacity>
+                          </View>
 
                           <Text style={{fontWeight:"700",fontSize:18,marginTop:16}}>Emulo David</Text>
                           <Text style={{fontSize:18, fontWeight:"300", color:"#636363"}}>emulo.david@gmail.com</Text>
@@ -86,6 +99,20 @@ const Styles = {
     alignItems:"center",
     marginTop:20,
 
-  }
+  },
+  editBtn:{
+
+    position:'absolute', 
+    top:5, 
+    right:0,
+    backgroundColor:"#fff",
+    height:24,
+    width:24,
+    borderRadius:15,
+    justifyContent:"center",
+    alignItems:"center",
+  },
+
+  
 
 }

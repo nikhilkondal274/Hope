@@ -80,6 +80,7 @@ const Styles = {
     container:{
         flex:1,
         padding:20,
+        backgroundColor:"#f0f0f0"
     },
 
      row: {
@@ -97,9 +98,9 @@ const Styles = {
     justifyContent: "space-between",
     alignItems: "center",
     shadowColor: "#00000014",
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 4,
+    shadowOpacity: 0.0,
+    shadowRadius: 1,
+    elevation: 0.5,
   },
 
   title: {

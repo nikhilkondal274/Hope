@@ -2,6 +2,7 @@ import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import React from 'react'
 import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
+import Icon from '../assets/HopeBell.svg';
 
 
 const HomeHead = () => {
@@ -70,7 +71,7 @@ const HomeHead = () => {
           </View>
 
           <View style={Styles.bellIcon}>
-            <Image source={require('../assets/Bell.png')} />
+            <Icon width={16} height={16} />
           </View>
 
           
@@ -163,6 +164,7 @@ const Styles = {
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'space-between',
+    backgroundColor: 'white',
   },
 
 

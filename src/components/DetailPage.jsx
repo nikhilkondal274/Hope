@@ -60,7 +60,7 @@ const [remember, setRemember] = useState(false);
               
                       
                     </View>
-                    <View style={{position:"absolute", bottom:30, left:20, paddingHorizontal:10,}}>
+                    <View style={{position:"absolute", bottom:30, left:20, paddingHorizontal:10}}>
                         <Text style={{color:"#fff"}}>You donated </Text>
                         <Text style={{fontSize:16, fontWeight:"bold", color:"#39DD62"}}>BTC 0.0012 ($512) </Text>
                     </View>
@@ -323,7 +323,7 @@ const Styles = {
     borderTopLeftRadius:8,
     borderTopRightRadius:8,
     height:86,
-    zIndex: 20,  
+    zIndex: 10,  
   },
 
     progressBar: {

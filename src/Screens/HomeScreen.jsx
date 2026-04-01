@@ -2,6 +2,12 @@ import { View, Text, Image, TextInput, TouchableOpacity, FlatList, ScrollView } 
 import React, { useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
+import HopeBell from '../assets/HopeBell.svg';
+import Smallsrch from '../assets/Smallsrch.svg';
+import Bttcc from '../assets/Bttcc.svg';
+import BBinn from '../assets/BBinn.svg';
+import Eth from '../assets/Eth.svg';
+
 
 const HomeScreen = () => {
 
@@ -12,7 +18,7 @@ const HomeScreen = () => {
       short: 'BTC',
       value: '0.00014',
       price: '$15',
-      icon: require('../assets/Bitcoin.png'),
+      icon: Bttcc,
     },
     {
       id: '2',
@@ -20,7 +26,7 @@ const HomeScreen = () => {
       short: 'BNB',
       value: '843.00',
       price: '$8,291',
-      icon: require('../assets/Binance.png'),
+      icon: BBinn,
     },
     {
       id: '3',
@@ -28,7 +34,7 @@ const HomeScreen = () => {
       short: 'ETH',
       value: '648.973',
       price: '$28,291',
-      icon: require('../assets/Ethereum.png'),
+      icon: Eth,
     },
   ];
 
@@ -38,6 +44,7 @@ const HomeScreen = () => {
 
   const [selected, setSelected] = useState('donor');
   const Navigation = useNavigation();
+  
   
 
 
@@ -98,7 +105,7 @@ const HomeScreen = () => {
           </View>
 
           <View style={Styles.bellIcon}>
-            <Image source={require('../assets/Bell.png')} />
+            <HopeBell width={20} height={20} />
           </View>
         </View>
       </View>
@@ -106,7 +113,7 @@ const HomeScreen = () => {
       
       <View style={Styles.searchBar}>
         <TextInput placeholder="Search campaign, donor and more..." />
-        <Image source={require('../assets/Search.png')} />
+        <Smallsrch width={14} height={14} />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}> 
       <View style={Styles.frame}>
@@ -156,10 +163,15 @@ const HomeScreen = () => {
           data={cryptoData}
           horizontal
           keyExtractor={item => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item }) => {
+              const Icon = item.icon;
+            return(
             <View style={Styles.card}>
               <View style={Styles.row}>
-                <Image source={item.icon} style={Styles.icon} />
+
+                <View style={{width:36, height:36, backgroundColor:"#1e3b8a", borderRadius:6, justifyContent:"center", alignItems:"center", marginRight:10}}>
+                <Icon height={18} width={20} />
+                </View>
 
                 <View>
                   <Text style={Styles.title}>{item.name}</Text>
@@ -170,7 +182,8 @@ const HomeScreen = () => {
               <Text style={Styles.amount}>{item.value}</Text>
               <Text style={Styles.price}>{item.price}</Text>
             </View>
-          )}
+            );
+          }}
         />
 
 

@@ -47,8 +47,8 @@ return (
         withShadow={true}
     
         chartConfig={{
-          backgroundGradientFrom: "#F4F8FF",
-          backgroundGradientTo: "#F4F8FF",
+          backgroundGradientFrom: "#ffffff",
+          backgroundGradientTo: "#ffffff",
 
           fillShadowGradient:"#3d9b2f",
           fillShadowGradientOpacity:0.8,
@@ -81,7 +81,7 @@ const Styles = {
 
     card:{
         flex:1,
-    backgroundColor:"#F4F8FF",
+    backgroundColor:"#ffffff",
     padding:20,
     borderRadius:10,
     margin:15,

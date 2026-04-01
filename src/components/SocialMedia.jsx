@@ -1,5 +1,8 @@
 import { View, Text, Image } from 'react-native'
 import React from 'react'
+import Fbb from '../assets/Fbb.svg';
+import Twitterx from '../assets/Twitterx.svg';  
+import Yttt from '../assets/Yttt.svg';
 
 const SocialMedia = () => {
   return (
@@ -11,17 +14,18 @@ const SocialMedia = () => {
         
 
         <View style={Styles.fbLink}>
-            <Image source={require('../assets/fb.png')}/>
+            
+            <Fbb width={18} height={18} /> 
             <Text style={{fontSize:11, marginLeft:10}}>https://www.facebook.com/FoodCareOfficial</Text>
         </View>
 
         <View style={Styles.fbLink}>
-            <Image source={require('../assets/x.png')}/>
+            <Twitterx width={18} height={18} />
             <Text style={{fontSize:11, marginLeft:10}}>https://x.com/FoodCare_Official</Text>
         </View>
 
         <View style={Styles.fbLink}>
-            <Image source={require('../assets/yt.png')}/>
+            <Yttt width={18} height={18} />
             <Text style={{fontSize:11, marginLeft:10}}>https://www.youtube.com/@FoodCareChannel</Text>
         </View>
 

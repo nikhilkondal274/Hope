@@ -15,7 +15,7 @@ const DonationCard = () => {
 
             <Text style={{fontSize:12}}>Donate for poor peoples Nutrition And {"\n"}Food Security.</Text>
             
-            <View style={{height: 1, backgroundColor: '#D4E1FF', width:210, marginTop:8}}/>
+            <View style={{height: 1, backgroundColor: '#ededed', width:210, marginTop:8}}/>
 
             <View style={{marginTop:8}}>
             <Text style={{fontSize:10, color:'#919191'}}>Amount</Text>
@@ -61,6 +61,7 @@ const Styles = {
         borderColor: '#D4E1FF',
         borderRadius: 8,
         padding: 10,
+        backgroundColor: '#FFFFFF',
     },
 
     cardInfo:{
