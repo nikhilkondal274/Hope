@@ -32,11 +32,15 @@ const navigation = useNavigation();
 
                                     </TouchableOpacity>
 
+
+
                           <TouchableOpacity style={Styles.bellIcon}>
                                       <BlueBell height={18} width={18} />
                                     </TouchableOpacity>
                         </View>
 
+                        
+                      
                         </View>
 
                         <ScrollView
@@ -113,6 +117,6 @@ const Styles = {
     alignItems:"center",
   },
 
-  
+
 
 }

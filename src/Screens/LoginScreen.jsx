@@ -2,6 +2,9 @@ import { View, Image, Text, TextInput, TouchableOpacity,ScrollView, Alert } from
 import CheckBox from '@react-native-community/checkbox'
 import React, {useState} from 'react'
 import {useNavigation} from '@react-navigation/native'
+import Googie from '../assets/Googie.svg';
+import Apple from '../assets/Apple.svg';
+import HopeLogo from '../assets/HopeLogo.svg';
 
 
 
@@ -31,8 +34,7 @@ const LoginScreen = () => {
 
       <View style={Styles.upperContainer}>
         
-        <Image source={require('../assets/SmallLogo.png')}
-        style={Styles.smallLogo} />
+        <HopeLogo height={51} width={51} style={Styles.smallLogo} />
 
       <View>
         <Text style={Styles.welcomeText}>Welcome to Hope!</Text>
@@ -101,12 +103,12 @@ const LoginScreen = () => {
     <View style={Styles.btnContainer}>
 
           <TouchableOpacity style={Styles.googleBtn}>
-            <Image source={require('../assets/google.png')} Style={{width:18, height:18}} />
+            <Googie height={18} width={18}/>
         <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={Styles.googleBtn}>
-            <Image source={require('../assets/apple.png')} Style={{width:18, height:18}} />
+            <Apple height={18} width={18}/>
         <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
       </TouchableOpacity>
 
@@ -146,7 +148,7 @@ const Styles = {
   },
 
   smallLogo:{
-    marginTop:50,
+    marginTop:40,
     marginLeft: 20,
 
   },
