@@ -15,7 +15,7 @@ const SettingScreen = () => {
 
 
 const navigation = useNavigation();
-const [enabled, setEnabled] = useState(true);
+const [enabled, setEnabled] = useState(false);
 
 
 
@@ -166,3 +166,14 @@ const Styles = {
   },
 
 }
+
+
+
+
+
+
+
+
+
+
+

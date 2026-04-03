@@ -7,9 +7,17 @@ import Smallsrch from '../assets/Smallsrch.svg';
 import Bttcc from '../assets/Bttcc.svg';
 import BBinn from '../assets/BBinn.svg';
 import Eth from '../assets/Eth.svg';
+import HomeProfile from '../assets/HomeProfile.svg';
+
 
 
 const HomeScreen = () => {
+
+  
+  const [selected, setSelected] = useState('donor');
+  const navigation = useNavigation();
+
+
 
   const cryptoData = [
     {
@@ -42,8 +50,6 @@ const HomeScreen = () => {
 
 
 
-  const [selected, setSelected] = useState('donor');
-  const Navigation = useNavigation();
   
   
 
@@ -52,7 +58,11 @@ const HomeScreen = () => {
     <View style={Styles.container}>
       <View style={Styles.upperArea}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: '8' }}>
-          <Image source={require('../assets/user.png')} />
+
+          <TouchableOpacity onPress={() => navigation.navigate('ProfileScreen')} style={Styles.bellIcon}>
+          <HomeProfile/>
+          </TouchableOpacity>
+          
           <View style={Styles.leftContent}>
             <Text style={{ fontSize: 11, fontWeight: 400, color: '#919191' }}>
               Welcome
@@ -117,6 +127,7 @@ const HomeScreen = () => {
       </View>
       <ScrollView showsVerticalScrollIndicator={false}> 
       <View style={Styles.frame}>
+        
         <Image
           source={require('../assets/frame.png')}
           style={{ width: '100%', height: 160, marginTop: 10, borderRadius: 8 }}
@@ -240,8 +251,8 @@ const Styles = {
     borderRadius: 50,
     borderColor: '#cacbcb',
     borderWidth: 0.5,
-    height: 38,
-    width: 38,
+    height: 40,
+    width: 40,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -356,5 +367,6 @@ card:{
     alignItems:"center",
     marginBottom:15
   },
+  
 
 };

@@ -24,7 +24,7 @@ const DonationCard = () => {
            <Text style={{fontSize:11, color:'#F7931A'}}>(BNB0.346)</Text>
 
 
-            <View style={{flexDirection:'row', alignItems:'center', gap:4, marginLeft:26,}}>
+            <View style={{flexDirection:'row', alignItems:'center', gap:4, marginLeft:"auto",}}>
            <View style={{height:16, width:16, borderWidth:4, borderColor:'#08D43F', borderRadius:10}}>
             
         </View><Text style={{fontSize:12}}>Completed</Text>

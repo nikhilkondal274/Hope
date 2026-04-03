@@ -23,6 +23,7 @@ import NotificationScreen from './src/Screens/NotificationScreen'
 import CampaignSingleDetails from './src/Screens/CampaignSingleDetails'
 import SettingScreen from './src/Screens/SettingScreen'
 import EditAbleScreen from './src/Screens/EditAbleScreen'
+import ProfileScreen from './src/Screens/ProfileScreen'
 
 const Stack = createNativeStackNavigator()
 
@@ -52,6 +53,7 @@ const App = () => {
        <Stack.Screen  name="CampaignSingleDetails" component={CampaignSingleDetails}/>
        <Stack.Screen  name="SettingScreen" component={SettingScreen}/>
         <Stack.Screen  name="EditAbleScreen" component={EditAbleScreen}/>
+        <Stack.Screen  name="ProfileScreen" component={ProfileScreen}/>
     
     </Stack.Navigator>
     
