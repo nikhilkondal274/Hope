@@ -5,7 +5,7 @@ import React, {useState} from 'react'
 
 const DonationPayCard = () => {
 
-const [remember, setRemember] = useState(true);
+const [remember, setRemember] = useState(false);
 
 
 

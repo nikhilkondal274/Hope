@@ -100,7 +100,7 @@ const HomeScreen = () => {
                 selected === 'campaign' && Styles.activeBtn,
               ]}
               onPress={() => {setSelected('campaign')
-                Navigation.navigate('campaign')
+                navigation.navigate('campaign')
               }} 
             >
               <Text
@@ -205,7 +205,7 @@ const HomeScreen = () => {
           Top 5 spending donations
         </Text>
 
-        <DonationCard/>
+        <DonationCard  />
         <DonationCard/>
         <DonationCard/>
         <DonationCard/>

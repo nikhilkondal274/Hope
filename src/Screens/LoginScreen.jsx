@@ -1,33 +1,105 @@
 import { View, Image, Text, TextInput, TouchableOpacity,ScrollView, Alert } from 'react-native'
 import CheckBox from '@react-native-community/checkbox'
-import React, {useState} from 'react'
+import React, {useState, useEffect } from 'react'
 import {useNavigation} from '@react-navigation/native'
 import Googie from '../assets/Googie.svg';
 import Apple from '../assets/Apple.svg';
 import HopeLogo from '../assets/HopeLogo.svg';
+import auth from '@react-native-firebase/auth';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 
+
+
+
+
+
+
+
+// GoogleSignin.configure({
+//   webClientId: "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+// });
 
 
 const LoginScreen = () => {
 
+
+
+  useEffect(() => {
+  GoogleSignin.configure({
+    webClientId: "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+    offlineAccess: true, // 🔥 IMPORTANT
+  });
+}, []);
+
+
   const [remember, setRemember] = useState(false)
   const navigation = useNavigation()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [email, setEmail] = useState("test@gmail.com")
+  const [password, setPassword] = useState("123456789")
 
-  const handleLogin = () => {
 
-    if (email === "Admin" && password === "admin123"){
-      navigation.navigate('Navbar');
-    } else {
-      Alert.alert("Invalid Credentials");
+
+
+
+
+  // const handleLogin = () => {
+
+  //   if (email === "Admin" && password === "admin123"){
+  //     navigation.navigate('Navbar');
+  //   } else {
+  //     Alert.alert("Invalid Credentials");
+  //   }
+
+  // }  
+
+
+const signInWithGoogle = async () => {
+  try {
+    await GoogleSignin.hasPlayServices();
+
+    const userInfo = await GoogleSignin.signIn();
+
+    console.log("USER INFO 👉", userInfo);
+
+    const idToken = userInfo.data?.idToken;
+
+    if (!idToken) {
+      throw new Error("No ID token found");
     }
 
-  }
+    const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
+    const userCredential = await auth().signInWithCredential(googleCredential);
+
+    console.log("SUCCESS", userCredential.user);
+
+    navigation.navigate('Navbar');
+
+  } catch (error) {
+    console.log("ERROR", error);
+  }
+};
+
+
+
+
+
+  
+
+const login = () => {
+  auth()
+    .signInWithEmailAndPassword(email, password)
+    .then(() => {
+      navigation.navigate('Navbar');
+    })
+    .catch(error => {
+      Alert.alert("Please Check Your Email and Password and Try Again.");
+    });
+};
 
 // const [showPassword, setShowPassword] = useState(false)
+
 
   return (
     <ScrollView style={Styles.container}>
@@ -82,8 +154,8 @@ const LoginScreen = () => {
         <Text style={{color: '#1E3A8A', fontSize:14}}>Forgot Password?</Text>
       </View>
 
-      <TouchableOpacity style={Styles.continueBtn} onPress={handleLogin} >
-        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1, marginHorizontal:'120'}}>CONTINUE</Text>
+      <TouchableOpacity style={Styles.continueBtn} onPress={login} >
+        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1}}>Login</Text>
       </TouchableOpacity>
 
       </View>
@@ -102,14 +174,14 @@ const LoginScreen = () => {
 
     <View style={Styles.btnContainer}>
 
-          <TouchableOpacity style={Styles.googleBtn}>
+          <TouchableOpacity style={Styles.googleBtn} onPress={signInWithGoogle}>
             <Googie height={18} width={18}/>
         <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={Styles.googleBtn}>
             <Apple height={18} width={18}/>
-        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
+        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Apple</Text>    
       </TouchableOpacity>
 
      
@@ -208,7 +280,8 @@ const Styles = {
     marginTop:25,
     borderRadius:5,
     justifyContent:'center',
-    alignItem:'center',
+    margin:"auto",
+    alignItems:'center',
     
     
   },
