@@ -62,8 +62,7 @@ const HomeScreen = () => {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: '6' }}>
 
           <TouchableOpacity onPress={() => navigation.navigate('ProfileScreen')} style={Styles.bellIcon}>
-          {user?.photoURL && (
-                                   <Image source={{ uri: user.photoURL }} style={{ width: 36, height: 36, borderRadius: 40}} /> )}
+          {user?.photoURL && ( <Image source={{ uri: user.photoURL }} style={{ width: 36, height: 36, borderRadius: 40}} /> )}
           </TouchableOpacity>
           
           <View style={Styles.leftContent}>
