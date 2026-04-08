@@ -7,10 +7,13 @@ import BlueBell from '../assets/BlueBell.svg';
 import Setting from '../assets/Setting.svg';
 import { useNavigation } from '@react-navigation/native';
 import EdittBtn from '../assets/EdittBtn.svg';
+import auth from "@react-native-firebase/auth";
 
 
 
 const ProfileScreen = () => {
+
+  const user = auth().currentUser;
 
 const navigation = useNavigation();
 
@@ -50,13 +53,22 @@ const navigation = useNavigation();
 
                         <View style={Styles.profileArea}>
 
+
+                          
+
                           <View>
-                          <Image source={require('../assets/userDP.png')} style={{position:'relative'}} />
+
+                            {user?.photoURL && (
+                         <Image source={{ uri: user.photoURL }} style={{ width: 80, height: 80, borderRadius: 40, marginBottom: 10, position:'relative' }} /> )}
+
                           <TouchableOpacity onPress={()=> navigation.navigate ('EditAbleScreen')} style={Styles.editBtn}> <EdittBtn width={12} height={12} /> </TouchableOpacity>
+                          
+                          
                           </View>
 
-                          <Text style={{fontWeight:"700",fontSize:18,marginTop:16}}>Emulo David</Text>
-                          <Text style={{fontSize:18, fontWeight:"300", color:"#636363"}}>emulo.david@gmail.com</Text>
+                          <Text style={{fontWeight:"700",fontSize:18,marginTop:10}}>{user?.displayName}</Text>
+                          <Text style={{fontSize:18, fontWeight:"300", color:"#636363"}}>{user?.email}</Text>
+                          
 
                         </View>
 

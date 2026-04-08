@@ -60,9 +60,11 @@ const signInWithGoogle = async () => {
 
     const userInfo = await GoogleSignin.signIn();
 
-    console.log("USER INFO 👉", userInfo);
+    // console.log("USER INFO 👉", userInfo);
 
-    const idToken = userInfo.data?.idToken;
+    // ✅ Correct way to get token
+
+    const { idToken } = await GoogleSignin.getTokens();
 
     if (!idToken) {
       throw new Error("No ID token found");
@@ -72,15 +74,14 @@ const signInWithGoogle = async () => {
 
     const userCredential = await auth().signInWithCredential(googleCredential);
 
-    console.log("SUCCESS", userCredential.user);
+    // console.log("SUCCESS", userCredential.user);
 
-    navigation.navigate('Navbar');
+    navigation.replace("Navbar");
 
   } catch (error) {
     console.log("ERROR", error);
   }
 };
-
 
 
 
@@ -341,3 +342,5 @@ const Styles = {
   
 
 }
+
+
