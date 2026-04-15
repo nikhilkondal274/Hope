@@ -7,6 +7,8 @@ import Apple from '../assets/Apple.svg';
 import HopeLogo from '../assets/HopeLogo.svg';
 import auth from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import firestore from '@react-native-firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 
@@ -21,14 +23,14 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 // });
 
 
-const LoginScreen = () => {
+  const LoginScreen = () => {
 
 
 
   useEffect(() => {
   GoogleSignin.configure({
     webClientId: "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
-    offlineAccess: true, // 🔥 IMPORTANT
+    offlineAccess: true, 
   });
 }, []);
 
@@ -53,33 +55,61 @@ const LoginScreen = () => {
 
   // }  
 
-
+  
 const signInWithGoogle = async () => {
   try {
     await GoogleSignin.hasPlayServices();
-
-    const userInfo = await GoogleSignin.signIn();
-
-    // console.log("USER INFO 👉", userInfo);
-
-    // ✅ Correct way to get token
+    await GoogleSignin.signIn();
 
     const { idToken } = await GoogleSignin.getTokens();
 
     if (!idToken) {
-      throw new Error("No ID token found");
+      throw new Error('No ID token found');
     }
 
+    // 🔐 Firebase login
     const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-
     const userCredential = await auth().signInWithCredential(googleCredential);
 
-    // console.log("SUCCESS", userCredential.user);
+    const user = userCredential.user;
 
-    navigation.replace("Navbar");
+    // ✅ Safety check
+     if (!user || !user.uid || !user.email) {
+      throw new Error('User data not found');
+    }
+
+    // 🔥 Check user by UID (BEST WAY)
+    const userDoc = await firestore()
+      .collection('users')
+      .doc(user.uid)
+      .get();
+
+    if (userDoc.exists && userDoc.data()) {
+      // ✅ EXISTING USER
+      const existingUserData = userDoc.data();
+
+      // ⚠️ AsyncStorage safe save
+      await AsyncStorage.setItem('user', JSON.stringify(existingUserData));
+      await AsyncStorage.setItem('isLoggedIn', 'true');
+
+      console.log('Existing user login ✅');
+
+      navigation.replace('Navbar');
+    } else {
+      // 🆕 NEW USER
+      console.log('New user → Signup screen 🚀');
+
+      navigation.navigate('SignupScreen', {
+        uid: user.uid,
+        email: user.email || '',
+        name: user.displayName || '',
+        photoURL: user.photoURL || '',
+        provider: 'google',
+      });
+    }
 
   } catch (error) {
-    console.log("ERROR", error);
+    console.log('Google Sign In Error:', error);
   }
 };
 
