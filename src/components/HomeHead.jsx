@@ -2,23 +2,26 @@ import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import React from 'react'
 import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
+import Icon from '../assets/HopeBell.svg';
+import auth from "@react-native-firebase/auth";
 
 
 const HomeHead = () => {
 
-  const [selected, setSelected] = useState('donor');
+  const [selected, setSelected] = useState('campaign');
   const Navigation = useNavigation();
+   const user = auth().currentUser;
 
   return (
     <View style={Styles.container}>
     <View style={Styles.upperArea}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: '8' }}>
-          <Image source={require('../assets/user.png')} />
+          {user?.photoURL && ( <Image source={{ uri: user.photoURL }} style={{ width: 36, height: 36, borderRadius: 40}} /> )}
           <View style={Styles.leftContent}>
             <Text style={{ fontSize: 11, fontWeight: 400, color: '#919191' }}>
               Welcome
             </Text>
-            <Text style={{ fontSize: 14, fontWeight: 700 }}>Emulo D.</Text>
+            <Text style={{ fontSize: 11, fontWeight: 700 }}>{user?.displayName}</Text>
           </View>
         </View>
 
@@ -70,7 +73,7 @@ const HomeHead = () => {
           </View>
 
           <View style={Styles.bellIcon}>
-            <Image source={require('../assets/Bell.png')} />
+            <Icon width={16} height={16} />
           </View>
 
           
@@ -110,7 +113,7 @@ const Styles = {
   rightContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 6,
   },
 
   bellIcon: {
@@ -163,6 +166,7 @@ const Styles = {
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'space-between',
+    backgroundColor: 'white',
   },
 
 

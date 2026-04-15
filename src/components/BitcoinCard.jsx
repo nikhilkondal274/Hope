@@ -1,7 +1,12 @@
-import { View, Text, Image,FlatList } from 'react-native';
+import { View, Text, FlatList} from 'react-native';
 import React from 'react';
+import Btcs from '../assets/Btcs.svg';
+import Bin from '../assets/Bin.svg';
+import Eth from '../assets/Eth.svg';
 
 const BitcoinCard = () => {
+
+ 
 
     const cryptoData = [
     {
@@ -10,7 +15,7 @@ const BitcoinCard = () => {
       short: 'BTC',
       value: '0.00014',
       price: '$15',
-      icon: require('../assets/Bitcoin.png'),
+      icon: Btcs,
     },
     {
       id: '2',
@@ -18,7 +23,7 @@ const BitcoinCard = () => {
       short: 'BNB',
       value: '843.00',
       price: '$8,291',
-      icon: require('../assets/Binance.png'),
+      icon: Bin,
     },
     {
       id: '3',
@@ -26,21 +31,29 @@ const BitcoinCard = () => {
       short: 'ETH',
       value: '648.973',
       price: '$28,291',
-      icon: require('../assets/Ethereum.png'),
+      icon: Eth,
     },
   ];
 
 
-  return (
-    <View style={Styles.boxOne}>
+  
+    
+      return (
       <FlatList
                 data={cryptoData}
                 horizontal
                 keyExtractor={item => item.id}
-                renderItem={({ item }) => (
+                renderItem={({ item }) => {
+                   const Icon = item.icon;
+
+                   return (
+                  
                   <View style={Styles.card}>
                     <View style={Styles.row}>
-                      <Image source={item.icon} style={Styles.icon} />
+                      <View style={{width:36, height:36, backgroundColor:"#1e3b8a", borderRadius:6, justifyContent:"center", alignItems:"center", marginRight:10}}>
+                      <Icon height={20} width={20} />
+                      </View>
+                      
       
                       <View>
                         <Text style={Styles.title}>{item.name}</Text>
@@ -51,10 +64,11 @@ const BitcoinCard = () => {
                     <Text style={Styles.amount}>{item.value}</Text>
                     <Text style={Styles.price}>{item.price}</Text>
                   </View>
-                )}
+                   );
+                }}
               />
-    </View>
-  );
+    
+ );
 };
 
 export default BitcoinCard;
@@ -64,11 +78,16 @@ const Styles = {
 
  card:{
     width:140,
-    backgroundColor:"#fff",
+    backgroundColor:"#ffffff",
     padding:15,
     borderRadius:12,
     marginRight:10,
     marginTop:14,
+     shadowColor: "#00000014",
+    shadowOpacity: 0.0,
+    shadowRadius: 1,
+    elevation: 0.5,
+    
   },
 
   row:{

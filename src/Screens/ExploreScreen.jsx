@@ -1,15 +1,20 @@
 import { View, Text, TouchableOpacity, Image, TextInput } from 'react-native'
 import React from 'react'
 import Icon from '../assets/calendar.svg'
+import StyleTabs from '../components/StyleTabs' 
+import CampaignList from '../components/CampaignList'
+import { useNavigation } from '@react-navigation/native';
 
 const ExploreScreen = () => {
+const navigation = useNavigation();
+
   return (
     <View style={Styles.container}>
       
 
       <View style={Styles.AddCampaign}>
               <TouchableOpacity
-                onPress={() => Navigation.goBack()}
+                onPress={() => navigation.goBack()}
                 style={{
                   height: 38,
                   width: 38,
@@ -37,6 +42,7 @@ const ExploreScreen = () => {
                     <TextInput placeholder="Search campaign..." />
                     <Image source={require('../assets/Search.png')} />
                   </View>
+                  
 
 
                 <View style={{flexDirection:"row",alignItems:"center", justifyContent:"space-between", marginTop:10}}>
@@ -51,7 +57,10 @@ const ExploreScreen = () => {
 
                   </View>
 
+                  <StyleTabs/>
 
+                  
+                  <CampaignList onCardPress={(item) => navigation.navigate("CampaignSingleDetails", { item })} />
             
 
             
@@ -66,8 +75,7 @@ const Styles = {
 
 container:{
 
-  flex:1,
-  padding:20
+  flex:1,  padding:20
   
   },
 

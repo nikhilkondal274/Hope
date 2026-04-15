@@ -66,7 +66,7 @@ export default CampaignCard
 const Styles = {
 
     card:{
-  backgroundColor:"#F4F8FF",
+  backgroundColor:"#ffffff",
   padding:20,
   borderRadius:12,
   margin:6,

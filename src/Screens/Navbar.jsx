@@ -1,23 +1,31 @@
-
-
-
-
-
 import React from "react";
-import { Image, color } from 'react-native'
+import { View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-
 import HomeScreen from "../Screens/HomeScreen";
 import ExploreScreen from "../Screens/ExploreScreen";
 import DonationScreen from "../Screens/DonationScreen";
 import NotificationScreen from "../Screens/NotificationScreen";
 import ProfileScreen from "../Screens/ProfileScreen";
+import HopeSearch from '../assets/HopeSearch.svg';
+import HopeDonation from '../assets/HopeDonation.svg';
+import HopeBell from '../assets/HopeBell.svg';
+import HopeUser from '../assets/HopeUser.svg' ;
+import BlueSearch from '../assets/BlueSearch.svg';
+import BlueDonation from '../assets/BlueDonation.svg';
+import BlueBell from '../assets/BlueBell.svg';
+import BlueUser from '../assets/BlueUser.svg';
+import HopeHomeOne from '../assets/HopeHomeOne.svg';
+import HopeHomeTwo from '../assets/HopeHomeTwo.svg';
 
 
 
 const Tab = createBottomTabNavigator();
 
 export default function Navbar() {
+
+
+ 
+
   return (
 
     <Tab.Navigator 
@@ -29,51 +37,58 @@ export default function Navbar() {
 
       tabBarStyle: {
           position: 'absolute',
-          height: 70,
+          height: 60,
           paddingBottom: 0,
           paddingTop: 5,
           elevation: 5,
         },
 
-        tabBarIcon: ({size, color}) => {
+        tabBarIcon: ({size, color, focused}) => {
 
           let icon;
 
-          if(route.name === "HomeScreen"){
-            icon = require("../assets/Home.png");
+          if(route.name === "Home"){
+            return focused 
+            ? <HopeHomeTwo width={24} height={24} />
+             : <HopeHomeOne width={24} height={24} />;
+      
           }
 
-          if(route.name === "ExploreScreen"){
-            icon = require("../assets/Search1.png");
+          if(route.name === "Explore"){
+            return focused
+            ? <BlueSearch width={24} height={24} />
+            : <HopeSearch width={24} height={24} />; 
           }
 
-          if(route.name === "DonationScreen"){
-            icon = require("../assets/donation.png");
+          if(route.name === "Donation"){
+            return focused
+            ? <BlueDonation width={24} height={24} />
+            : <HopeDonation width={24} height={24} />;
           }
 
-          if(route.name === "NotificationScreen"){
-            icon = require("../assets/Bell.png");
+          if(route.name === "Notification"){
+            return focused
+            ? <BlueBell width={24} height={24} style={{ tintColor: color }} />
+            : <HopeBell width={24} height={24} style={{ tintColor: color }} />;
           }
 
-          if(route.name === "ProfileScreen"){
-            icon = require("../assets/profile.png");
+          if(route.name === "Profile"){
+            return focused
+            ? <BlueUser width={24} height={24} style={{ tintColor: color }} />
+            : <HopeUser width={24} height={24} style={{ tintColor: color }} />;
           }
 
-          return (
-            <Image
-              source={icon}
-              style={{width:size,height:size, tintColor:color}}/>
-          );
+          return null;
         },
       })}
     
     >
 
-      <Tab.Screen name="HomeScreen" component={HomeScreen} />
-      <Tab.Screen name="ExploreScreen" component={ExploreScreen} />
-      <Tab.Screen name="DonationScreen" component={DonationScreen} />
-      <Tab.Screen name="NotificationScreen" component={NotificationScreen} />
-      <Tab.Screen name="ProfileScreen" component={ProfileScreen} />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Explore" component={ExploreScreen} />
+      <Tab.Screen name="Donation" component={DonationScreen} />
+      <Tab.Screen name="Notification" component={NotificationScreen} />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
        
 
     </Tab.Navigator>

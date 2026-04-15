@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "77786767182",
+    "project_id": "the-hope-e2022",
+    "storage_bucket": "the-hope-e2022.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:77786767182:android:fbcae87bb32e2b378fc81f",
+        "android_client_info": {
+          "package_name": "com.hope"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "77786767182-7p7e8pbabvpmhrhs210k0ovnim3857f6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hope",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUQD-t9PnRQ_saaWipWe1Cmg5ucOHzEuE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
