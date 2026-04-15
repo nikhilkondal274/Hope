@@ -9,9 +9,6 @@ import DonationCard from '../components/DonationCard'
 import Navbar2 from '../Screens/Navbar2'
 import { useNavigation } from '@react-navigation/native'
 
-
-
-
 const Campaign = () => {
 const Navigation = useNavigation();
 
