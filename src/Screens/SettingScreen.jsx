@@ -119,7 +119,7 @@ const [enabled, setEnabled] = useState(false);
                           </View>
                         </View>
 
-                        <TouchableOpacity style={{borderColor:"#FD4755", borderWidth:0.8, borderRadius:5, padding:14, marginTop:20, flexDirection:"row", justifyContent:"center", alignItems:"center", gap:6}}>
+                        <TouchableOpacity  style={{borderColor:"#FD4755", borderWidth:0.8, borderRadius:5, padding:14, marginTop:20, flexDirection:"row", justifyContent:"center", alignItems:"center", gap:6}}>
                           <Text style={{color:"#FD4755"}}>  Log Out</Text> <Logout width={14} height={14} />
                         </TouchableOpacity>
 
