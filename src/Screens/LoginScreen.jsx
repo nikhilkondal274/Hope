@@ -1,38 +1,143 @@
 import { View, Image, Text, TextInput, TouchableOpacity,ScrollView, Alert } from 'react-native'
 import CheckBox from '@react-native-community/checkbox'
-import React, {useState} from 'react'
+import React, {useState, useEffect } from 'react'
 import {useNavigation} from '@react-navigation/native'
+import Googie from '../assets/Googie.svg';
+import Apple from '../assets/Apple.svg';
+import HopeLogo from '../assets/HopeLogo.svg';
+import auth from '@react-native-firebase/auth';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import firestore from '@react-native-firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 
 
-const LoginScreen = () => {
+
+
+
+
+
+// GoogleSignin.configure({
+//   webClientId: "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+// });
+
+
+  const LoginScreen = () => {
+
+
+
+  useEffect(() => {
+  GoogleSignin.configure({
+    webClientId: "77786767182-ldn6tm3sm72ovbculep59im9bnrdovhc.apps.googleusercontent.com",
+    offlineAccess: true, 
+  });
+}, []);
+
 
   const [remember, setRemember] = useState(false)
   const navigation = useNavigation()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [email, setEmail] = useState("test@gmail.com")
+  const [password, setPassword] = useState("123456789")
 
-  const handleLogin = () => {
 
-    if (email === "Admin" && password === "admin123"){
-      navigation.navigate('Navbar');
-    } else {
-      Alert.alert("Invalid Credentials");
+
+
+
+
+  // const handleLogin = () => {
+
+  //   if (email === "Admin" && password === "admin123"){
+  //     navigation.navigate('Navbar');
+  //   } else {
+  //     Alert.alert("Invalid Credentials");
+  //   }
+
+  // }  
+
+  
+const signInWithGoogle = async () => {
+  try {
+    await GoogleSignin.hasPlayServices();
+    await GoogleSignin.signIn();
+
+    const { idToken } = await GoogleSignin.getTokens();
+
+    if (!idToken) {
+      throw new Error('No ID token found');
     }
 
-  }
+    // 🔐 Firebase login
+    const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+    const userCredential = await auth().signInWithCredential(googleCredential);
 
+    const user = userCredential.user;
+
+    // ✅ Safety check
+     if (!user || !user.uid || !user.email) {
+      throw new Error('User data not found');
+    }
+
+    // 🔥 Check user by UID (BEST WAY)
+    const userDoc = await firestore()
+      .collection('users')
+      .doc(user.uid)
+      .get();
+
+    if (userDoc.exists && userDoc.data()) {
+      // ✅ EXISTING USER
+      const existingUserData = userDoc.data();
+
+      // ⚠️ AsyncStorage safe save
+      await AsyncStorage.setItem('user', JSON.stringify(existingUserData));
+      await AsyncStorage.setItem('isLoggedIn', 'true');
+
+      console.log('Existing user login ✅');
+
+      navigation.replace('Navbar');
+    } else {
+      // 🆕 NEW USER
+      console.log('New user → Signup screen 🚀');
+
+      navigation.navigate('SignupScreen', {
+        uid: user.uid,
+        email: user.email || '',
+        name: user.displayName || '',
+        photoURL: user.photoURL || '',
+        provider: 'google',
+      });
+    }
+
+  } catch (error) {
+    console.log('Google Sign In Error:', error);
+  }
+};
+
+
+
+
+  
+
+const login = () => {
+  auth()
+    .signInWithEmailAndPassword(email, password)
+    .then(() => {
+      navigation.navigate('Navbar');
+    })
+    .catch(error => {
+      Alert.alert("Please Check Your Email and Password and Try Again.");
+    });
+};
 
 // const [showPassword, setShowPassword] = useState(false)
+
 
   return (
     <ScrollView style={Styles.container}>
 
       <View style={Styles.upperContainer}>
         
-        <Image source={require('../assets/SmallLogo.png')}
-        style={Styles.smallLogo} />
+        <HopeLogo height={51} width={51} style={Styles.smallLogo} />
 
       <View>
         <Text style={Styles.welcomeText}>Welcome to Hope!</Text>
@@ -80,8 +185,8 @@ const LoginScreen = () => {
         <Text style={{color: '#1E3A8A', fontSize:14}}>Forgot Password?</Text>
       </View>
 
-      <TouchableOpacity style={Styles.continueBtn} onPress={handleLogin} >
-        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1, marginHorizontal:'120'}}>CONTINUE</Text>
+      <TouchableOpacity style={Styles.continueBtn} onPress={login} >
+        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1}}>Login</Text>
       </TouchableOpacity>
 
       </View>
@@ -100,14 +205,14 @@ const LoginScreen = () => {
 
     <View style={Styles.btnContainer}>
 
-          <TouchableOpacity style={Styles.googleBtn}>
-            <Image source={require('../assets/google.png')} Style={{width:18, height:18}} />
+          <TouchableOpacity style={Styles.googleBtn} onPress={signInWithGoogle}>
+            <Googie height={18} width={18}/>
         <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={Styles.googleBtn}>
-            <Image source={require('../assets/apple.png')} Style={{width:18, height:18}} />
-        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Google</Text>
+            <Apple height={18} width={18}/>
+        <Text style={{color:'#161616', fontSize:16, fontWeight:'500', letterSpacing: 1,}}>Apple</Text>    
       </TouchableOpacity>
 
      
@@ -146,7 +251,7 @@ const Styles = {
   },
 
   smallLogo:{
-    marginTop:50,
+    marginTop:40,
     marginLeft: 20,
 
   },
@@ -206,7 +311,8 @@ const Styles = {
     marginTop:25,
     borderRadius:5,
     justifyContent:'center',
-    alignItem:'center',
+    margin:"auto",
+    alignItems:'center',
     
     
   },
@@ -266,3 +372,5 @@ const Styles = {
   
 
 }
+
+

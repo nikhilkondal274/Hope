@@ -11,7 +11,7 @@ const GreenGraph = () => {
     labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"],
     datasets: [
       {
-        data: [20,40,30,35,55,75,60,55],
+        data: [20,40,30,35,55,75,60,55,75,95],
         color: () => "#3d9b2f",
         strokeWidth: 1
       }
@@ -47,8 +47,8 @@ return (
         withShadow={true}
     
         chartConfig={{
-          backgroundGradientFrom: "#F4F8FF",
-          backgroundGradientTo: "#F4F8FF",
+          backgroundGradientFrom: "#ffffff",
+          backgroundGradientTo: "#ffffff",
 
           fillShadowGradient:"#3d9b2f",
           fillShadowGradientOpacity:0.8,
@@ -81,7 +81,7 @@ const Styles = {
 
     card:{
         flex:1,
-    backgroundColor:"#F4F8FF",
+    backgroundColor:"#ffffff",
     padding:20,
     borderRadius:10,
     margin:15,
@@ -113,7 +113,7 @@ const Styles = {
     alignItems:"center",
     flexDirection:"row",
     gap:4,
-    marginTop:-30
+    marginTop:-30,
   }
 
 }

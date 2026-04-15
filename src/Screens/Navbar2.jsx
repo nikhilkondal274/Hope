@@ -7,6 +7,20 @@ import MyCampaignScreen from '../Screens/MyCampaignScreen';
 import AddButton from '../Screens/AddButton';
 import Notification2 from '../Screens/Notification2';
 import UserProfile from '../Screens/UserProfile';
+import HopeHomeOne from '../assets/HopeHomeOne.svg';
+import HopeHomeTwo from '../assets/HopeHomeTwo.svg';
+import BlueDonation from '../assets/BlueDonation.svg';
+import HopeDonation from '../assets/HopeDonation.svg';
+import BlueBell from '../assets/BlueBell.svg';
+import HopeBell from '../assets/HopeBell.svg';
+import BlueUser from '../assets/BlueUser.svg';
+import HopeUser from '../assets/HopeUser.svg';
+import Icon from '../assets/Plus.svg';
+
+
+
+
+
 
 const CustomAddButton = ({ onPress }) => {
   return (
@@ -23,7 +37,7 @@ const CustomAddButton = ({ onPress }) => {
           width: 52,
           height: 52,
           borderRadius: 30,
-          backgroundColor: '#1E3A8A',
+          backgroundColor: '#4573f2',
           justifyContent: 'center',
           alignItems: 'center',
           shadowColor: '#000',
@@ -34,10 +48,7 @@ const CustomAddButton = ({ onPress }) => {
           marginTop: 40,
         }}
       >
-        <Image
-          source={require('../assets/AddBtn.png')}
-          style={{ width: 25, height: 25, tintColor: '#fff' }}
-        />
+        <Icon width={16} height={16} />
       </View>
     </TouchableOpacity>
   );
@@ -61,17 +72,29 @@ const Navbar2 = () => {
           elevation: 5,
         },
 
-        tabBarIcon: ({ size, color }) => {
+        tabBarIcon: ({ size, color, focused }) => {
           let icon;
 
           if (route.name === 'Home') {
-            icon = require('../assets/Home.png');
-          } else if (route.name === 'MyCampaignScreen') {
-            icon = require('../assets/MyCampaign.png');
+            return focused 
+                        ? <HopeHomeTwo width={24} height={24} />
+                         : <HopeHomeOne width={24} height={24} />;
+
+          } else if (route.name === 'MyCampaign') {
+            return focused
+                        ? <BlueDonation width={24} height={24} />
+                        : <HopeDonation width={24} height={24} />;
+
           } else if (route.name === 'Notification') {
-            icon = require('../assets/Notific.png');
-          } else if (route.name === 'UserProfile') {
-            icon = require('../assets/profile.png');
+            return focused
+                        ? <BlueBell width={24} height={24} style={{ tintColor: color }} />
+                        : <HopeBell width={24} height={24} style={{ tintColor: color }} />;
+
+          } else if (route.name === 'User') {
+          return focused
+                        ? <BlueUser width={24} height={24} style={{ tintColor: color }} />
+                        : <HopeUser width={24} height={24} style={{ tintColor: color }} />;
+
           } else if (route.name === 'AddButton') {
             return null;
           }
@@ -86,7 +109,7 @@ const Navbar2 = () => {
       })}
     >
       <Tab.Screen name="Home" component={Campaign} />
-      <Tab.Screen name="MyCampaignScreen" component={MyCampaignScreen} />
+      <Tab.Screen name="MyCampaign" component={MyCampaignScreen} />
 
       <Tab.Screen
         name="AddButton"
@@ -94,7 +117,7 @@ const Navbar2 = () => {
         options={{ tabBarButton: props => <CustomAddButton {...props} /> }}
       />
       <Tab.Screen name="Notification" component={Notification2} />
-      <Tab.Screen name="UserProfile" component={UserProfile} />
+      <Tab.Screen name="User" component={UserProfile} />
     </Tab.Navigator>
   );
 };

@@ -15,7 +15,7 @@ const DonationCard = () => {
 
             <Text style={{fontSize:12}}>Donate for poor peoples Nutrition And {"\n"}Food Security.</Text>
             
-            <View style={{height: 1, backgroundColor: '#D4E1FF', width:210, marginTop:8}}/>
+            <View style={{height: 1, backgroundColor: '#ededed', width:210, marginTop:8}}/>
 
             <View style={{marginTop:8}}>
             <Text style={{fontSize:10, color:'#919191'}}>Amount</Text>
@@ -24,7 +24,7 @@ const DonationCard = () => {
            <Text style={{fontSize:11, color:'#F7931A'}}>(BNB0.346)</Text>
 
 
-            <View style={{flexDirection:'row', alignItems:'center', gap:4, marginLeft:26,}}>
+            <View style={{flexDirection:'row', alignItems:'center', gap:4, marginLeft:"auto",}}>
            <View style={{height:16, width:16, borderWidth:4, borderColor:'#08D43F', borderRadius:10}}>
             
         </View><Text style={{fontSize:12}}>Completed</Text>
@@ -61,6 +61,7 @@ const Styles = {
         borderColor: '#D4E1FF',
         borderRadius: 8,
         padding: 10,
+        backgroundColor: '#FFFFFF',
     },
 
     cardInfo:{

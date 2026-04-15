@@ -2,8 +2,24 @@ import { View, Text, Image, TextInput, TouchableOpacity, FlatList, ScrollView } 
 import React, { useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
+import HopeBell from '../assets/HopeBell.svg';
+import Smallsrch from '../assets/Smallsrch.svg';
+import Bttcc from '../assets/Bttcc.svg';
+import BBinn from '../assets/BBinn.svg';
+import Eth from '../assets/Eth.svg';
+import auth from "@react-native-firebase/auth";
+import HomeProfile from '../assets/HomeProfile.svg';
+
+
 
 const HomeScreen = () => {
+
+  
+  const [selected, setSelected] = useState('donor');
+  const navigation = useNavigation();
+  const user = auth().currentUser;
+
+
 
   const cryptoData = [
     {
@@ -12,7 +28,7 @@ const HomeScreen = () => {
       short: 'BTC',
       value: '0.00014',
       price: '$15',
-      icon: require('../assets/Bitcoin.png'),
+      icon: Bttcc,
     },
     {
       id: '2',
@@ -20,7 +36,7 @@ const HomeScreen = () => {
       short: 'BNB',
       value: '843.00',
       price: '$8,291',
-      icon: require('../assets/Binance.png'),
+      icon: BBinn,
     },
     {
       id: '3',
@@ -28,7 +44,7 @@ const HomeScreen = () => {
       short: 'ETH',
       value: '648.973',
       price: '$28,291',
-      icon: require('../assets/Ethereum.png'),
+      icon: Eth,
     },
   ];
 
@@ -36,21 +52,24 @@ const HomeScreen = () => {
 
 
 
-  const [selected, setSelected] = useState('donor');
-  const Navigation = useNavigation();
+  
   
 
 
   return (
     <View style={Styles.container}>
       <View style={Styles.upperArea}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: '8' }}>
-          <Image source={require('../assets/user.png')} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: '6' }}>
+
+          <TouchableOpacity onPress={() => navigation.navigate('ProfileScreen')} style={Styles.bellIcon}>
+          {user?.photoURL && ( <Image source={{ uri: user.photoURL }} style={{ width: 36, height: 36, borderRadius: 25 }} /> )}
+          </TouchableOpacity>
+          
           <View style={Styles.leftContent}>
-            <Text style={{ fontSize: 11, fontWeight: 400, color: '#919191' }}>
+            <Text style={{ fontSize: 10, fontWeight: 400, color: '#919191' }}>
               Welcome
             </Text>
-            <Text style={{ fontSize: 14, fontWeight: 700 }}>Emulo D.</Text>
+            <Text style={{ fontSize: 11, fontWeight: 700 }}>{user?.displayName}</Text>
           </View>
         </View>
 
@@ -83,7 +102,7 @@ const HomeScreen = () => {
                 selected === 'campaign' && Styles.activeBtn,
               ]}
               onPress={() => {setSelected('campaign')
-                Navigation.navigate('campaign')
+                navigation.navigate('campaign')
               }} 
             >
               <Text
@@ -98,7 +117,7 @@ const HomeScreen = () => {
           </View>
 
           <View style={Styles.bellIcon}>
-            <Image source={require('../assets/Bell.png')} />
+            <HopeBell width={18} height={18} />
           </View>
         </View>
       </View>
@@ -106,10 +125,11 @@ const HomeScreen = () => {
       
       <View style={Styles.searchBar}>
         <TextInput placeholder="Search campaign, donor and more..." />
-        <Image source={require('../assets/Search.png')} />
+        <Smallsrch width={14} height={14} />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}> 
       <View style={Styles.frame}>
+        
         <Image
           source={require('../assets/frame.png')}
           style={{ width: '100%', height: 160, marginTop: 10, borderRadius: 8 }}
@@ -156,10 +176,15 @@ const HomeScreen = () => {
           data={cryptoData}
           horizontal
           keyExtractor={item => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item }) => {
+              const Icon = item.icon;
+            return(
             <View style={Styles.card}>
               <View style={Styles.row}>
-                <Image source={item.icon} style={Styles.icon} />
+
+                <View style={{width:36, height:36, backgroundColor:"#1e3b8a", borderRadius:6, justifyContent:"center", alignItems:"center", marginRight:10}}>
+                <Icon height={18} width={20} />
+                </View>
 
                 <View>
                   <Text style={Styles.title}>{item.name}</Text>
@@ -170,7 +195,8 @@ const HomeScreen = () => {
               <Text style={Styles.amount}>{item.value}</Text>
               <Text style={Styles.price}>{item.price}</Text>
             </View>
-          )}
+            );
+          }}
         />
 
 
@@ -181,7 +207,7 @@ const HomeScreen = () => {
           Top 5 spending donations
         </Text>
 
-        <DonationCard/>
+        <DonationCard  />
         <DonationCard/>
         <DonationCard/>
         <DonationCard/>
@@ -220,15 +246,15 @@ const Styles = {
   rightContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
 
   bellIcon: {
     borderRadius: 50,
     borderColor: '#cacbcb',
     borderWidth: 0.5,
-    height: 38,
-    width: 38,
+    height: 36,
+    width: 36,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -240,7 +266,7 @@ const Styles = {
     borderWidth: 0.5,
     borderRadius: 25,
     paddingHorizontal: 20,
-    marginTop: 20,
+    marginTop: 14,
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom:12,
@@ -343,5 +369,6 @@ card:{
     alignItems:"center",
     marginBottom:15
   },
+  
 
 };
