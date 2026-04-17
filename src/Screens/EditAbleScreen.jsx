@@ -2,7 +2,6 @@ import { View, Text, TouchableOpacity, Image, TextInput, ScrollView } from 'reac
 import React from 'react'
 import { useNavigation } from '@react-navigation/native';
 import HopeBell from '../assets/HopeBell.svg';
-import ProfileImage from '../assets/ProfileImage.svg';
 import IconTwo from '../assets/IconTwo.svg';
 import Fbb from '../assets/Fbb.svg';
 import Cancel from '../assets/Cancel.svg';
@@ -10,6 +9,7 @@ import Twitterx from '../assets/Twitterx.svg';
 import Yttt from '../assets/Yttt.svg';
 import AddMore from '../assets/AddMore.svg';
 import NewPdf from '../assets/NewPdf.svg';
+import auth from "@react-native-firebase/auth";
 
 
 
@@ -17,6 +17,9 @@ import NewPdf from '../assets/NewPdf.svg';
 
 
 const EditAbleScreen = () => {
+
+
+const user = auth().currentUser;
 const navigation = useNavigation();
 
 
@@ -45,6 +48,7 @@ const navigation = useNavigation();
                       Edit Profile
                     </Text>
       
+
       
                     <View style={Styles.bellIcon}>
                                 <HopeBell  />
@@ -54,7 +58,8 @@ const navigation = useNavigation();
 
                   <View style={Styles.profileArea}>
 
-                    <ProfileImage width={100} height={100} style={{position:'relative'}}  />
+                    {user?.photoURL && (
+                                             <Image source={{ uri: user.photoURL }} style={{ width: 80, height: 80, borderRadius: 40, marginBottom: 10 }} /> )}
                     <TouchableOpacity style={{ position:'absolute', width:40, height:40, justifyContent:"center", alignItems:"center"}} >
                     <IconTwo width={50} height={50} />
                       </TouchableOpacity>

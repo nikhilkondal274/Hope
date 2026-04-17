@@ -59,7 +59,7 @@ const navigation = useNavigation();
                           <View>
 
                             {user?.photoURL && (
-                         <Image source={{ uri: user.photoURL }} style={{ width: 80, height: 80, borderRadius: 40, marginBottom: 10, position:'relative' }} /> )}
+                         <Image source={{ uri: user.photoURL }} style={{ width: 80, height: 80, borderRadius: 40, marginBottom: 10 }} /> )}
 
                           <TouchableOpacity onPress={()=> navigation.navigate ('EditAbleScreen')} style={Styles.editBtn}> <EdittBtn width={12} height={12} /> </TouchableOpacity>
                           
