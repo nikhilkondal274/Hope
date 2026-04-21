@@ -34,7 +34,6 @@ export default function Navbar() {
       headerShown:false,
       tabBarActiveTintColor:'#1E3A8A',
       tabBarInactiveTintColor:'#7C7C7C',
-      tabBarHideOnKeyboard: false,
 
       tabBarStyle: {
           position: 'absolute',

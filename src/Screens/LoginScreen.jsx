@@ -35,7 +35,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 }, []);
 
 
-
   const [remember, setRemember] = useState(false)
   const navigation = useNavigation()
   const [email, setEmail] = useState("test@gmail.com")
@@ -59,9 +58,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
   
 const signInWithGoogle = async () => {
   try {
-
     await GoogleSignin.hasPlayServices();
-    
     await GoogleSignin.signIn();
 
     const { idToken } = await GoogleSignin.getTokens();
@@ -70,39 +67,39 @@ const signInWithGoogle = async () => {
       throw new Error('No ID token found');
     }
 
-    //  Firebase login
+    // 🔐 Firebase login
     const googleCredential = auth.GoogleAuthProvider.credential(idToken);
     const userCredential = await auth().signInWithCredential(googleCredential);
 
     const user = userCredential.user;
 
-    //  Safety check
+    // ✅ Safety check
      if (!user || !user.uid || !user.email) {
       throw new Error('User data not found');
     }
 
-    //  Check user by UID 
+    // 🔥 Check user by UID (BEST WAY)
     const userDoc = await firestore()
       .collection('users')
       .doc(user.uid)
       .get();
 
     if (userDoc.exists && userDoc.data()) {
-      //  EXISTING USER
+      // ✅ EXISTING USER
       const existingUserData = userDoc.data();
 
-      //  AsyncStorage safe save
+      // ⚠️ AsyncStorage safe save
       await AsyncStorage.setItem('user', JSON.stringify(existingUserData));
       await AsyncStorage.setItem('isLoggedIn', 'true');
 
-      console.log('Existing user login');
+      console.log('Existing user login ✅');
 
       navigation.replace('Navbar');
     } else {
-      //  NEW USER
-      console.log('New user → Signup screen');
+      // 🆕 NEW USER
+      console.log('New user → Signup screen 🚀');
 
-      navigation.replace('SignupScreen', {
+      navigation.navigate('SignupScreen', {
         uid: user.uid,
         email: user.email || '',
         name: user.displayName || '',
@@ -120,7 +117,7 @@ const signInWithGoogle = async () => {
 
 
 
-4
+
 
   
 
@@ -128,7 +125,7 @@ const login = () => {
   auth()
     .signInWithEmailAndPassword(email, password)
     .then(() => {
-      navigation.replace('Navbar');
+      navigation.navigate('Navbar');
     })
     .catch(error => {
       Alert.alert("Please Check Your Email and Password and Try Again.");
