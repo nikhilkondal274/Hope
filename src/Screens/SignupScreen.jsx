@@ -11,37 +11,42 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
   const SignupScreen = ({ route, navigation }) => {
 
-
+  const { uid, email, name, photoURL, provider } = route?.params || {};
 
 
   const [formData, setFormData] = useState({
-    name: '',
-    application: '',
+    name: name || '',
+    email: email || '',
     phone: '',
   });
+
+  const [isEnabled, SetIsEnabled] = useState(false)
+  const toggleSwitch = () => SetIsEnabled (previous => !previous)
 
 
   const handleGoogleSignupComplete = async (route, navigation, formData) => {
     try {
-      const { uid, email, name, photoURL, provider } = route?.params || {};
-
+      
       if (!uid || !email) {
         console.log('Missing Google user data');
         return;
       }
 
       const newUserData = {
-        uid,
-        name: formData.name || name || '',
-        email,
-        photoURL: photoURL || '',
-        provider: provider || 'google',
-        application: formData.application || 'Hope',
-        phone: formData.phone || '',
-        role: 'user',
-        createdAt: firestore.FieldValue.serverTimestamp(),
-        updatedAt: firestore.FieldValue.serverTimestamp(),
-      };
+      uid: uid || '',
+      name: formData.name || name || '',
+      email: email || '',
+      photoURL: photoURL || '',
+      provider: provider || 'google',
+      application: formData.application || 'Hope',
+      phone: formData.phone || '',
+      role: 'user',
+      createdAt: firestore.FieldValue.serverTimestamp(),
+      updatedAt: firestore.FieldValue.serverTimestamp(),
+};
+
+
+
 
       await firestore()
         .collection('users')
@@ -70,8 +75,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 
-  const [isEnabled, SetIsEnabled] = useState(false)
-  const toggleSwitch = () => SetIsEnabled (previous => !previous)
+  
 
 
   return (
@@ -84,16 +88,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
         </Text>
 
         <TextInput placeholder="Name" 
-                value={formData.name}  onChangeText={(text) => setFormData({ ...formData, name: text }) }style={Styles.input} />
+                value={formData.name}  
+                onChangeText={(text) => setFormData({ ...formData, name: text }) }style={Styles.input} />
 
 
         <TextInput  placeholder="Email"
-        value={formData.email}  onChangeText={(text) => setFormData({ ...formData, email: text }) }style={Styles.input}
-         />
+                   value={formData.email}  
+                   editable={false} 
+                    onChangeText={(text) => setFormData({ ...formData, email: text }) }style={Styles.input} />
 
 
         <TextInput placeholder="Phone No."
-        value={formData.phone}  onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} />
+        value={formData.phone}
+          onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} />
 
     <View style={{flexDirection:'row', alignItems:'center'}}>
       <Switch 
