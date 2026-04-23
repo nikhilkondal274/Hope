@@ -62,7 +62,9 @@ const signInWithGoogle = async () => {
 
     await GoogleSignin.hasPlayServices();
     
+    await GoogleSignin.signOut();
     await GoogleSignin.signIn();
+
 
     const { idToken } = await GoogleSignin.getTokens();
 
@@ -76,29 +78,22 @@ const signInWithGoogle = async () => {
 
     const user = userCredential.user;
 
-    //  Safety check
-     if (!user || !user.uid || !user.email) {
-      throw new Error('User data not found');
-    }
-
-    //  Check user by UID 
-    const userDoc = await firestore()
-      .collection('users')
-      .doc(user.uid)
-      .get();
+    const userRef = firestore().collection('users').doc(user.uid);
+    const userDoc = await userRef.get();
 
     if (userDoc.exists && userDoc.data()) {
-      //  EXISTING USER
-      const existingUserData = userDoc.data();
+        const existingUser = userDoc.data();
 
-      //  AsyncStorage safe save
-      await AsyncStorage.setItem('user', JSON.stringify(existingUserData));
-      await AsyncStorage.setItem('isLoggedIn', 'true');
+        await AsyncStorage.setItem('user', JSON.stringify(existingUser));
 
-      console.log('Existing user login');
+        await AsyncStorage.setItem('isLoggedIn', 'true');
 
-      navigation.replace('Navbar');
-    } else {
+        if (existingUser.role === 'campaign_creator') {
+          navigation.replace('CreateCampaignProfile');
+        } else {
+          navigation.replace('Navbar');
+        }
+      }  else {
       //  NEW USER
       console.log('New user → Signup screen');
 
@@ -120,7 +115,7 @@ const signInWithGoogle = async () => {
 
 
 
-4
+
 
   
 

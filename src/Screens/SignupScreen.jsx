@@ -20,8 +20,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
     phone: '',
   });
 
-  const [isEnabled, SetIsEnabled] = useState(false)
-  const toggleSwitch = () => SetIsEnabled (previous => !previous)
+
+  const [isCampaignCreator, setIsCampaignCreator] = useState(false);
+  
+ 
 
 
   const handleGoogleSignupComplete = async (route, navigation, formData) => {
@@ -40,7 +42,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
       provider: provider || 'google',
       application: formData.application || 'Hope',
       phone: formData.phone || '',
-      role: 'user',
+      role: isCampaignCreator ? 'campaign_creator' : 'donor',
       createdAt: firestore.FieldValue.serverTimestamp(),
       updatedAt: firestore.FieldValue.serverTimestamp(),
 };
@@ -56,21 +58,26 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
       const localUserData = {
         uid,
         name: formData.name || name || '',
-        email,
+        email:formData.email || email ||'',
+        phone: formData.phone || '',
         photoURL: photoURL || '',
         provider: provider || 'google',
         application: formData.application || 'Hope',
-        phone: formData.phone || '',
-        role: 'user',
+        role: isCampaignCreator ? 'campaign_creator' : 'donor',
       };
 
       await AsyncStorage.setItem('user', JSON.stringify(localUserData));
       await AsyncStorage.setItem('isLoggedIn', 'true');
 
-      navigation.replace('HomeScreen');
-    } catch (error) {
-      console.log('Signup Save Error:', error);
-    }
+     if(isCampaignCreator){
+      navigation.replace('CreateCampaignProfile');
+     }else{
+      navigation.replace('Navbar');
+     }
+
+     } catch (error){
+      console.log('Error Google Signup Completion:', error);
+     }
   };
 
 
@@ -100,15 +107,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
         <TextInput placeholder="Phone No."
         value={formData.phone}
-          onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} />
+          onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} keyboardType="phone-pad" />
 
     <View style={{flexDirection:'row', alignItems:'center'}}>
       <Switch 
       
       trackColor={{false:'#787272', true:'#D4D4D4'}}
-      thumbColor={isEnabled ? '#1E3A8A' : '#d4d4d4'}
-      onValueChange={toggleSwitch}
-      value={isEnabled}
+      thumbColor={isCampaignCreator ? '#1E3A8A' : '#d4d4d4'}
+      value={isCampaignCreator}
+      onValueChange={newValue => setIsCampaignCreator(newValue)}
+      
       />
 
         <Text style={{fontSize:12}}>Do you like to join as campaign creator</Text>
