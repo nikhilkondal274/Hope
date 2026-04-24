@@ -34,6 +34,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
         return;
       }
 
+
+      const role = isCampaignCreator ? 'campaign_creator' : 'donor';
+
+      const collectionName = role === 'campaign_creator' ? 'campaignOwners' : 'users';  
+
       const newUserData = {
       uid: uid || '',
       name: formData.name || name || '',
@@ -51,7 +56,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
       await firestore()
-        .collection('users')
+        .collection(collectionName)
         .doc(uid)
         .set(newUserData, { merge: true });
 
@@ -69,9 +74,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
       await AsyncStorage.setItem('user', JSON.stringify(localUserData));
       await AsyncStorage.setItem('isLoggedIn', 'true');
 
-     if(isCampaignCreator){
-      navigation.replace('CreateCampaignProfile');
-     }else{
+     if (role === 'campaign_creator') {
+        navigation.replace('CreateCampaignProfile');
+     } else {
       navigation.replace('Navbar');
      }
 

@@ -143,6 +143,14 @@ const CreateCampaignProfile = () => {
                     <Text>Add More</Text>
                     </View>
 
+                    <TouchableOpacity style={{backgroundColor:'#1E3A8A', paddingVertical:16, borderRadius:8, marginTop:30, justifyContent:'center', alignItems:'center'}}>
+
+                      <Text style={{color:'#fff', fontSize:16, fontWeight:'300'}}>SUBMIT YOUR PROFILE</Text>
+
+                    </TouchableOpacity>
+
+
+
 
                       </ScrollView>
                     </View>

@@ -30,39 +30,39 @@ const Stack = createNativeStackNavigator()
 
 const App = () => {
   return (
-  
+
     <NavigationContainer>
 
-    <Stack.Navigator screenOptions={{headerShown:false}} >
-    <Stack.Screen name="SplashScreen" component={SplashScreen}/>
-    <Stack.Screen name="LoginScreen" component={LoginScreen}/>
-    <Stack.Screen name="SignupScreen" component={SignupScreen}/>
-    <Stack.Screen name="HomeScreen" component={HomeScreen}/>
-    <Stack.Screen name="Navbar" component={Navbar}/>
-    <Stack.Screen name="campaign" component={campaign}/>
-    <Stack.Screen name="Navbar2" component={Navbar2}/>
-    <Stack.Screen name="MyCampaignScreen" component={MyCampaignScreen}/>
-     <Stack.Screen name="AddButton" component={AddButton}/>
-      <Stack.Screen name="Notification2" component={Notification2}/>
-       <Stack.Screen name="UserProfile" component={UserProfile}/>
-       <Stack.Screen name="CampaignGallery" component={CampaignGallery}/>
-       <Stack.Screen name="CampaignFinance" component={CampaignFinance}/>
-       <Stack.Screen name="CampaignDisconnectWallet" component={CampaignDisconnectWallet}/>
-       <Stack.Screen name="CampaignDetail" component={CampaignDetail}/>
-       <Stack.Screen  name="ThankYouScreen" component={ThankYouScreen}/>
-       <Stack.Screen  name="NotificationScreen" component={NotificationScreen}/>
-       <Stack.Screen  name="CampaignSingleDetails" component={CampaignSingleDetails}/>
-       <Stack.Screen  name="SettingScreen" component={SettingScreen}/>
-        <Stack.Screen  name="EditAbleScreen" component={EditAbleScreen}/>
-        <Stack.Screen  name="ProfileScreen" component={ProfileScreen}/>
-         <Stack.Screen  name="CreateCampaignProfile" component={CreateCampaignProfile}/>
-    </Stack.Navigator>
-    
+      <Stack.Navigator screenOptions={{ headerShown: false }} >
+        <Stack.Screen name="SplashScreen" component={SplashScreen} />
+        <Stack.Screen name="LoginScreen" component={LoginScreen} />
+        <Stack.Screen name="SignupScreen" component={SignupScreen} />
+        <Stack.Screen name="HomeScreen" component={HomeScreen} />
+        <Stack.Screen name="Navbar" component={Navbar} />
+        <Stack.Screen name="campaign" component={campaign} />
+        <Stack.Screen name="Navbar2" component={Navbar2} />
+        <Stack.Screen name="MyCampaignScreen" component={MyCampaignScreen} />
+        <Stack.Screen name="AddButton" component={AddButton} />
+        <Stack.Screen name="Notification2" component={Notification2} />
+        <Stack.Screen name="UserProfile" component={UserProfile} />
+        <Stack.Screen name="CampaignGallery" component={CampaignGallery} />
+        <Stack.Screen name="CampaignFinance" component={CampaignFinance} />
+        <Stack.Screen name="CampaignDisconnectWallet" component={CampaignDisconnectWallet} />
+        <Stack.Screen name="CampaignDetail" component={CampaignDetail} />
+        <Stack.Screen name="ThankYouScreen" component={ThankYouScreen} />
+        <Stack.Screen name="NotificationScreen" component={NotificationScreen} />
+        <Stack.Screen name="CampaignSingleDetails" component={CampaignSingleDetails} />
+        <Stack.Screen name="SettingScreen" component={SettingScreen} />
+        <Stack.Screen name="EditAbleScreen" component={EditAbleScreen} />
+        <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+        <Stack.Screen name="CreateCampaignProfile" component={CreateCampaignProfile} />
+      </Stack.Navigator>
+
     </NavigationContainer>
 
-    
-  
+
+
   )
-  }
+}
 
 export default App
