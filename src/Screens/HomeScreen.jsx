@@ -1,4 +1,4 @@
-import { View, Text, Image, TextInput, TouchableOpacity, FlatList, ScrollView } from 'react-native';
+import { View, Text, Image, TouchableOpacity, FlatList, ScrollView } from 'react-native';
 import React, { useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
@@ -8,7 +8,7 @@ import Bttcc from '../assets/Bttcc.svg';
 import BBinn from '../assets/BBinn.svg';
 import Eth from '../assets/Eth.svg';
 import auth from "@react-native-firebase/auth";
-import HomeProfile from '../assets/HomeProfile.svg';
+import SearchBar from '../components/SearchBar';
 
 
 
@@ -18,6 +18,7 @@ const HomeScreen = () => {
   const [selected, setSelected] = useState('donor');
   const navigation = useNavigation();
   const user = auth().currentUser;
+  const [users, setUsers] = useState([]);
 
 
 
@@ -123,10 +124,24 @@ const HomeScreen = () => {
       </View>
 
       
-      <View style={Styles.searchBar}>
-        <TextInput placeholder="Search campaign, donor and more..." />
-        <Smallsrch width={14} height={14} />
+
+      <View>
+        <SearchBar onResults={setUsers} />
+        <FlatList
+            data={users.filter(item=> item && item.id && item.name)}
+            keyExtractor={item => item.id}
+            renderItem={({item}) => (
+              <View  style={{borderRadius: 8, backgroundColor: '#fff', padding: 12, marginTop: 14}}>
+                <Text>{item.name}</Text>
+                <Text>{item.email}</Text>
+                <Text>{item.phone}</Text>
+                <Text>{item.role}</Text>
+              </View>
+            )}
+          />
       </View>
+
+
       <ScrollView showsVerticalScrollIndicator={false}> 
       <View style={Styles.frame}>
         
