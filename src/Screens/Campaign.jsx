@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native'
 const Campaign = () => {
 const Navigation = useNavigation();
 
-Navigation.navigate('Navbar2'); 
+Navigation.navigate('Navbar2');  
 
 
   return (

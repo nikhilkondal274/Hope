@@ -38,8 +38,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
   const [remember, setRemember] = useState(false)
   const navigation = useNavigation()
-  const [email, setEmail] = useState("test@gmail.com")
-  const [password, setPassword] = useState("123456789")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
 
 
@@ -59,7 +59,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
   
 const signInWithGoogle = async () => {
   try {
-
+0
     await GoogleSignin.hasPlayServices();
     
     await GoogleSignin.signOut();
@@ -114,9 +114,6 @@ const signInWithGoogle = async () => {
 
 
 
-
-
-
   
 
 const login = () => {
@@ -126,9 +123,11 @@ const login = () => {
       navigation.replace('Navbar');
     })
     .catch(error => {
-      Alert.alert("Please Check Your Email and Password and Try Again.");
+      Alert.alert("Email and Password is incorrect.");
     });
 };
+
+
 
 // const [showPassword, setShowPassword] = useState(false)
 
@@ -152,7 +151,7 @@ const login = () => {
         <Text style={{marginBottom:20}}>Login</Text>
 
         <TextInput
-          placeholder="Email"
+          placeholder="Enter Email"
           style={Styles.input}
           value={email}
           onChangeText={setEmail}

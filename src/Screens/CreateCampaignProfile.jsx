@@ -1,12 +1,25 @@
-import { View, Text, Image, StatusBar, TouchableOpacity, TextInput, ScrollView  } from 'react-native'
+import { View, Text, Image, StatusBar, TouchableOpacity, TextInput, ScrollView, Alert  } from 'react-native'
 import AddPhoto from '../assets/AddPhoto.svg';
 import AddMore from '../assets/AddMore.svg';
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
+import {useNavigation} from '@react-navigation/native';
+import firestore from '@react-native-firebase/firestore';
+import auth from '@react-native-firebase/auth';
 
 
 
 
 const CreateCampaignProfile = () => {
+  const Navigation = useNavigation();
+
+
+  const [userData, setUserData] = useState({
+    name: '',
+    email: '',
+    
+  });
+
+
 
   const [form, setForm] = useState({
     address: '',
@@ -17,8 +30,98 @@ const CreateCampaignProfile = () => {
     socialHandle: '',
   });
 
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const user = auth().currentUser;
+        
+        
+       
+
+        if (!user) {
+          console.log('No logged in user');
+          return;
+        } 
+
+        const userDoc = await firestore()
+          .collection('users')
+          .doc(user.uid)
+          .get();
+
+        if (userDoc.exists) {
+          const data = userDoc.data();
+
+          setUserData({
+            
+            email: data?.email || user.email || '',
+            name: data?.name || user.displayName || '',
+            
+          });
+
+          setForm({
+            address: data?.campaignProfile?.address || '',
+            companyName: data?.campaignProfile?.companyName || '',
+            website: data?.campaignProfile?.website || '',
+            foundedYear: data?.campaignProfile?.foundedYear || '',
+            aboutCompany: data?.campaignProfile?.aboutCompany || '',
+            socialHandle: data?.campaignProfile?.socialHandle || '',
+          });
+        }
+      } catch (error) {
+        console.log('Fetch User Data Error:', error);
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
+
   const handleChange = (key, value) => {
     setForm({...form, [key]: value});
+  };
+
+  const handleSubmit = async () => {
+    try {
+      const user = auth().currentUser;
+
+      if (!user) {
+        Alert.alert('Error', 'User not logged in');
+        return;
+      }
+
+      await firestore()
+        .collection('campaignOwners')
+        .doc(user.uid)
+        .set(
+          {
+            name: userData.name,
+            email: userData.email,
+            
+
+            role: 'campaign_creator',
+            profileCompleted: true,
+
+            campaignProfile: {
+              address: form.address,
+              companyName: form.companyName,
+              website: form.website,
+              foundedYear: form.foundedYear,
+              aboutCompany: form.aboutCompany,
+              socialHandle: form.socialHandle,
+            },
+
+            updatedAt: firestore.FieldValue.serverTimestamp(),
+          },
+          {merge: true},
+        );
+
+      Alert.alert('Success', 'Campaign profile updated successfully');
+      Navigation.replace('Navbar2');
+    } catch (error) {
+      console.log('Submit Error:', error);
+      Alert.alert('Error', 'Profile update failed');
+    }
   };
 
   
@@ -33,7 +136,7 @@ const CreateCampaignProfile = () => {
     <View style={Styles.AddCampaign}> 
                         
                 
-                    
+
                         <Text style={{ fontSize: 16, fontWeight: 'semibold', color:'white' }}>
                           Complete your profile
                         </Text>
@@ -62,6 +165,7 @@ const CreateCampaignProfile = () => {
                       showsVerticalScrollIndicator={false}
                       contentContainerStyle={Styles.content}>
 
+                          
 
                         <TextInput
                           placeholder="Address"
@@ -143,7 +247,9 @@ const CreateCampaignProfile = () => {
                     <Text>Add More</Text>
                     </View>
 
-                    <TouchableOpacity style={{backgroundColor:'#1E3A8A', paddingVertical:16, borderRadius:8, marginTop:30, justifyContent:'center', alignItems:'center'}}>
+                    <TouchableOpacity style={{backgroundColor:'#1E3A8A', paddingVertical:16, borderRadius:8, marginTop:30, justifyContent:'center', alignItems:'center'}}
+                    onPress={handleSubmit}
+                    >
 
                       <Text style={{color:'#fff', fontSize:16, fontWeight:'300'}}>SUBMIT YOUR PROFILE</Text>
 
