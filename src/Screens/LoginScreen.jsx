@@ -35,7 +35,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 }, []);
 
 
-
   const [remember, setRemember] = useState(false)
   const navigation = useNavigation()
   const [email, setEmail] = useState("")
@@ -59,10 +58,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
   
 const signInWithGoogle = async () => {
   try {
+<<<<<<< HEAD
 0
     await GoogleSignin.hasPlayServices();
     
     await GoogleSignin.signOut();
+=======
+    await GoogleSignin.hasPlayServices();
+>>>>>>> 6816d1d256e85a87dabab7c510a2d5b0df4b3b72
     await GoogleSignin.signIn();
 
 
@@ -72,12 +75,13 @@ const signInWithGoogle = async () => {
       throw new Error('No ID token found');
     }
 
-    //  Firebase login
+    // 🔐 Firebase login
     const googleCredential = auth.GoogleAuthProvider.credential(idToken);
     const userCredential = await auth().signInWithCredential(googleCredential);
 
     const user = userCredential.user;
 
+<<<<<<< HEAD
     const userRef = firestore().collection('users').doc(user.uid);
     const userDoc = await userRef.get();
 
@@ -96,8 +100,35 @@ const signInWithGoogle = async () => {
       }  else {
       //  NEW USER
       console.log('New user → Signup screen');
+=======
+    // ✅ Safety check
+     if (!user || !user.uid || !user.email) {
+      throw new Error('User data not found');
+    }
 
-      navigation.replace('SignupScreen', {
+    // 🔥 Check user by UID (BEST WAY)
+    const userDoc = await firestore()
+      .collection('users')
+      .doc(user.uid)
+      .get();
+
+    if (userDoc.exists && userDoc.data()) {
+      // ✅ EXISTING USER
+      const existingUserData = userDoc.data();
+
+      // ⚠️ AsyncStorage safe save
+      await AsyncStorage.setItem('user', JSON.stringify(existingUserData));
+      await AsyncStorage.setItem('isLoggedIn', 'true');
+
+      console.log('Existing user login ✅');
+
+      navigation.replace('Navbar');
+    } else {
+      // 🆕 NEW USER
+      console.log('New user → Signup screen 🚀');
+>>>>>>> 6816d1d256e85a87dabab7c510a2d5b0df4b3b72
+
+      navigation.navigate('SignupScreen', {
         uid: user.uid,
         email: user.email || '',
         name: user.displayName || '',
@@ -114,13 +145,19 @@ const signInWithGoogle = async () => {
 
 
 
+<<<<<<< HEAD
+=======
+
+
+
+>>>>>>> 6816d1d256e85a87dabab7c510a2d5b0df4b3b72
   
 
 const login = () => {
   auth()
     .signInWithEmailAndPassword(email, password)
     .then(() => {
-      navigation.replace('Navbar');
+      navigation.navigate('Navbar');
     })
     .catch(error => {
       Alert.alert("Email and Password is incorrect.");

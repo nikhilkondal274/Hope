@@ -11,24 +11,23 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
   const SignupScreen = ({ route, navigation }) => {
 
-  const { uid, email, name, photoURL, provider } = route?.params || {};
+
 
 
   const [formData, setFormData] = useState({
-    name: name || '',
-    email: email || '',
+    name: '',
+    application: '',
     phone: '',
   });
 
-
-  const [isCampaignCreator, setIsCampaignCreator] = useState(false);
-  
- 
+  const [isEnabled, SetIsEnabled] = useState(false)
+  const toggleSwitch = () => SetIsEnabled (previous => !previous)
 
 
   const handleGoogleSignupComplete = async (route, navigation, formData) => {
     try {
-      
+      const { uid, email, name, photoURL, provider } = route?.params || {};
+
       if (!uid || !email) {
         console.log('Missing Google user data');
         return;
@@ -47,7 +46,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
       provider: provider || 'google',
       application: formData.application || 'Hope',
       phone: formData.phone || '',
-      role: isCampaignCreator ? 'campaign_creator' : 'donor',
+      role: 'user',
       createdAt: firestore.FieldValue.serverTimestamp(),
       updatedAt: firestore.FieldValue.serverTimestamp(),
 };
@@ -87,7 +86,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
   
 
-  
+  const [isEnabled, SetIsEnabled] = useState(false)
+  const toggleSwitch = () => SetIsEnabled (previous => !previous)
 
 
   return (
@@ -100,19 +100,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
         </Text>
 
         <TextInput placeholder="Name" 
-                value={formData.name}  
-                onChangeText={(text) => setFormData({ ...formData, name: text }) }style={Styles.input} />
+                value={formData.name}  onChangeText={(text) => setFormData({ ...formData, name: text }) }style={Styles.input} />
 
 
         <TextInput  placeholder="Email"
-                   value={formData.email}  
-                   editable={false} 
-                    onChangeText={(text) => setFormData({ ...formData, email: text }) }style={Styles.input} />
+        value={formData.email}  onChangeText={(text) => setFormData({ ...formData, email: text }) }style={Styles.input}
+         />
 
 
         <TextInput placeholder="Phone No."
         value={formData.phone}
-          onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} keyboardType="phone-pad" />
+          onChangeText={(text) => setFormData({ ...formData, phone: text }) }style={Styles.input} />
 
     <View style={{flexDirection:'row', alignItems:'center'}}>
       <Switch 

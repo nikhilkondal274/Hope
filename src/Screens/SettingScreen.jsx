@@ -4,9 +4,6 @@ import SideArrow from '../assets/SideArrow.svg';
 import { useNavigation } from '@react-navigation/native';
 import React, {useState} from 'react'
 import Logout from '../assets/Logout.svg';
-import auth from '@react-native-firebase/auth';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 
@@ -16,10 +13,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SettingScreen = () => {
 
+
 const navigation = useNavigation();
 const [enabled, setEnabled] = useState(false);
 
 
+<<<<<<< HEAD
 
   const handleLogout = async () => {
   try {
@@ -42,9 +41,10 @@ const [enabled, setEnabled] = useState(false);
     console.log('Logout Error:', error);
   }
 };
+=======
+>>>>>>> 6816d1d256e85a87dabab7c510a2d5b0df4b3b72
 
 
-  
   return (
     <View style={Styles.Container}>
       
@@ -144,9 +144,7 @@ const [enabled, setEnabled] = useState(false);
                           </View>
                         </View>
 
-                        <TouchableOpacity   onPress={()=> handleLogout (navigation)}
-                        
-                        style={{borderColor:"#FD4755", borderWidth:0.8, borderRadius:5, padding:14, marginTop:20, flexDirection:"row", justifyContent:"center", alignItems:"center", gap:6}}>
+                        <TouchableOpacity  style={{borderColor:"#FD4755", borderWidth:0.8, borderRadius:5, padding:14, marginTop:20, flexDirection:"row", justifyContent:"center", alignItems:"center", gap:6}}>
                           <Text style={{color:"#FD4755"}}>  Log Out</Text> <Logout width={14} height={14} />
                         </TouchableOpacity>
 
