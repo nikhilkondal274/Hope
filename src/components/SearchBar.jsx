@@ -3,6 +3,8 @@ import React, {useState} from 'react';
 import Smallsrch from '../assets/Smallsrch.svg';
 import firestore from '@react-native-firebase/firestore';
 
+
+
 const SearchBar = ({onResults}) => {
   const [text, setText] = useState('');
 

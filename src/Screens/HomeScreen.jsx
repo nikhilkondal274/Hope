@@ -1,24 +1,79 @@
 import { View, Text, Image, TouchableOpacity, FlatList, ScrollView } from 'react-native';
-import React, { useState } from 'react';
+import React, { Activity, useEffect, useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
 import HopeBell from '../assets/HopeBell.svg';
-import Smallsrch from '../assets/Smallsrch.svg';
 import Bttcc from '../assets/Bttcc.svg';
 import BBinn from '../assets/BBinn.svg';
 import Eth from '../assets/Eth.svg';
 import auth from "@react-native-firebase/auth";
 import SearchBar from '../components/SearchBar';
+import firestore from '@react-native-firebase/firestore';
+  
 
 
-
-const HomeScreen = () => {
+const HomeScreen = ({}) => {
 
   
   const [selected, setSelected] = useState('donor');
   const navigation = useNavigation();
   const user = auth().currentUser;
   const [users, setUsers] = useState([]);
+  const [campaigns, setCampaigns] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+
+  useEffect(() => {
+    const unsubscribe = firestore()
+    .collection('campaigns')
+    .orderBy('createdAt', 'desc')
+    .onSnapshot(
+      snapshot => {
+        const campaignList = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setCampaigns(campaignList);
+        setLoading(false);
+      },
+      error => {
+        console.log('Campaign fetch error:', error);
+        setLoading(false);
+      },
+    );
+    return () => unsubscribe();
+  }, []);
+
+
+  const renderCampaign = ({ item }) => {
+    return(
+      <TouchableOpacity style={Styles.cardThree}>
+
+        {item.image ?(
+          <Image source={{uri: item.image}} style={Styles.imageIcon}/>
+        ): null }
+
+        <Text style={Styles.titleNew}>{item.title}</Text>
+        <Text style={Styles.description}>{item.description}</Text>
+
+        <View style={Styles.row}>
+          <Text style={Styles.amounts}>₹{item.amount}</Text>
+          <Text style={Styles.status}>{item.status || 'Active'}</Text>
+        </View>
+
+      </TouchableOpacity>
+    );
+  };
+
+  if (loading) {
+    return(
+      <View style={Styles.center}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+
 
 
 
@@ -48,6 +103,9 @@ const HomeScreen = () => {
       icon: Eth,
     },
   ];
+
+
+
 
  
 
@@ -193,15 +251,17 @@ const HomeScreen = () => {
           keyExtractor={item => item.id}
           renderItem={({ item }) => {
               const Icon = item.icon;
+
             return(
+
             <View style={Styles.card}>
-              <View style={Styles.row}>
+              <View style={Styles.rowTwo}>
 
                 <View style={{width:36, height:36, backgroundColor:"#1e3b8a", borderRadius:6, justifyContent:"center", alignItems:"center", marginRight:10}}>
                 <Icon height={18} width={20} />
                 </View>
 
-                <View>
+                <View style={{marginRight:24}} >
                   <Text style={Styles.title}>{item.name}</Text>
                   <Text style={Styles.subtitle}>{item.short}</Text>
                 </View>
@@ -232,6 +292,23 @@ const HomeScreen = () => {
 
 
       </View>
+
+          <View style={Styles.containerTwo}>
+      <Text style={Styles.heading}>Campaigns</Text>
+
+      <FlatList
+        data={campaigns}
+        keyExtractor={item => item.id}
+        renderItem={renderCampaign}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: 100}}
+        ListEmptyComponent={
+          <Text style={Styles.emptyText}>No campaigns available</Text>
+        }
+      />
+       </View>
+          
+
       </ScrollView>
 
     </View>
@@ -358,12 +435,13 @@ card:{
 
   subtitle:{
     color:"#888",
-    fontSize:12
+    fontSize:12,
   },
 
   amount:{
     fontSize:14,
-    fontWeight:"semibold"
+    fontWeight:"semibold",
+    marginTop:14,
   },
 
   price:{
@@ -383,6 +461,77 @@ card:{
     flexDirection:"column",
     alignItems:"center",
     marginBottom:15
+  },
+
+  containerTwo:{
+    flex: 1,
+    backgroundColor: '#fff',
+    padding: 20,
+    marginTop:20,
+    borderRadius: 8,
+    marginBottom: 60,
+  },
+
+    heading: {
+    fontSize: 22,
+    fontWeight: '700',
+    marginBottom: 16,
+    color: '#111',
+  },
+
+  cardThree:{
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 14,
+    marginTop: 10,
+    
+  },
+
+  image: {
+    width: '100%',
+    height: 170,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+
+  titleNew: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111',
+  },
+  description: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 6,
+  },
+  rowTwo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 0,
+  },
+
+  amounts: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#1E88E5',
+  },
+
+  status: {
+    fontSize: 13,
+    color: 'green',
+    fontWeight: '600',
+  },
+
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 40,
+    color: '#777',
   },
   
 
