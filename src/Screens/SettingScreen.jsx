@@ -18,31 +18,7 @@ const navigation = useNavigation();
 const [enabled, setEnabled] = useState(false);
 
 
-<<<<<<< HEAD
 
-  const handleLogout = async () => {
-  try {
-    if (auth().currentUser) {
-      await auth().signOut();
-    }
-
-    try {
-      await GoogleSignin.revokeAccess();
-      await GoogleSignin.signOut();
-    } catch (err) {
-      console.log('Google SignOut Error:', err);
-    }
-
-    await AsyncStorage.removeItem('user');
-    await AsyncStorage.removeItem('isLoggedIn');
-
-    navigation.replace('LoginScreen');
-  } catch (error) {
-    console.log('Logout Error:', error);
-  }
-};
-=======
->>>>>>> 6816d1d256e85a87dabab7c510a2d5b0df4b3b72
 
 
   return (

@@ -1,12 +1,105 @@
 import { View, Text, TouchableOpacity, Image, ScrollView , TextInput } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 import StepForm from '../components/StepForm';
 import React, { useState } from "react";
 import ImageCard from '../components/ImageCard'
+import firestore from '@react-native-firebase/firestore';
 
 
 
-const CampaignGallery = () => {
+const CampaignGallery = ({navigation, route}) => {
+
+const {campaignId} = route.params;
+
+
+const [images, setImages] = useState([
+  'https://picsum.photos/200',
+  'https://picsum.photos/201',
+  'https://picsum.photos/202',
+]);
+
+
+
+
+
+const [videos, setVideos] = useState([
+  {
+  id:1,
+  videoUrl:'',
+  videoDescription:'',
+},
+]);
+
+
+
+
+const addMore = () => {
+  setVideos([...videos,
+    {
+      id: Date.now(),
+      videoUrl:'',
+      videoDescription:'',
+    },
+  ]);
+};
+
+
+const handleInputChange = (id, key, value) => {
+  const updatedVideos = videos.map(item => 
+    item.id === id
+    ? {...item, [key]: value}
+    : item,
+  );
+  setVideos(updatedVideos);
+};
+
+
+const deleteVideo = id => {
+  const filterVideos = videos.filter(item => item.id !== id);
+  setVideos(filterVideos);
+}
+
+
+
+
+
+
+
+
+ const saveStepTwo = async () => {
+  try {
+    if (!campaignId) {
+      console.log('Campaign ID not found');
+      return;
+    }
+
+    await firestore()
+      .collection('campaigns')
+      .doc(campaignId)
+      .set(           
+        {
+          gallery: {
+            images: images,
+            videos: videos.map(item => ({
+              videoUrl: item.videoUrl,
+              videoDescription: item.videoDescription,
+            })),
+          },
+          updatedAt: firestore.FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+
+    console.log('Step Two Data Save Successfully');
+
+    navigation.navigate('campaignFinance', { campaignId });
+  } catch (error) {
+    console.log('Error saving step two data:', error);
+  }
+};
+ 
+
+
+
 
       const [list, setList] = useState([
     { id: 1, name: "profile-2025-12-04-abX92.jpg", selected: "banner" },
@@ -27,7 +120,7 @@ const CampaignGallery = () => {
   };
 
 
-const Navigation = useNavigation();
+
 
 
   return (
@@ -35,7 +128,7 @@ const Navigation = useNavigation();
         
         <View style={Styles.AddCampaign}>
                 <TouchableOpacity
-                onPress={() => Navigation.goBack()}
+                onPress={() => navigation.goBack()}
                   style={{
                     height: 38,
                     width: 38,
@@ -87,10 +180,12 @@ const Navigation = useNavigation();
 
               </View>
 
+
+
               <View style={{flexDirection:"row", justifyContent:"space-between", marginTop:10}}>
                 <Text>Add Video</Text>
 
-                <TouchableOpacity style={Styles.MoreBtn}>
+                <TouchableOpacity onPress={addMore} style={Styles.MoreBtn} >
                 
                             <Image source={require('../assets/AddMore.png')}/>
                             <Text style={{color:"#1E3A8A"}}>Add More</Text>
@@ -98,24 +193,67 @@ const Navigation = useNavigation();
                           </TouchableOpacity>
               </View>
 
-              <View style={{backgroundColor:"#EDF2FF", height:250, padding:10, borderRadius:5, marginTop:12}}>
+              
+              
+               {videos.map(item => (
 
-                      <Text>Video URL</Text>
-                      <TextInput placeholder="Enter Url"
-                      style={{backgroundColor:"#ffffff",height:50, paddingHorizontal:12, borderRadius:4, marginTop:5, borderColor:"#C3C3C3", borderWidth:0.5}}
-                      />
-                      <Text style={{marginTop:8}}>Video Description</Text>
-                      <TextInput placeholder="Enter Url"
-                      multiline={true}
-                    textAlignVertical="top"
-                      style={{backgroundColor:"#ffffff",height:76, paddingHorizontal:12, borderRadius:4, marginTop:5, borderColor:"#C3C3C3", borderWidth:0.5, }}
-                      />
+          <View
+            key={item.id}
+            style={Styles.videoCard}>
+
+            <Text style={Styles.label}>
+              Video URL
+            </Text>
+
+            <TextInput
+              style={Styles.input}
+              placeholder="https://youtube.com/"
+              value={item.videoUrl}
+              onChangeText={text =>
+                handleInputChange(
+                  item.id,
+                  'videoUrl',
+                  text,
+                )
+              }
+            />
+
+            <Text style={Styles.label}>
+              Video Description
+            </Text>
+
+            <TextInput
+              multiline
+              style={Styles.descriptionInput}
+              value={item.videoDescription}
+              onChangeText={text =>
+                handleInputChange(
+                  item.id,
+                  'videoDescription',
+                  text,
+                )
+              }
+            />
+
+            <TouchableOpacity
+              style={Styles.deleteButton}
+              onPress={() =>
+                deleteVideo(item.id)
+              }>
+
+              <Text style={Styles.deleteText}>
+                Delete
+              </Text>
+
+            </TouchableOpacity>
+
+          </View>
+        ))}
 
 
-                      <TouchableOpacity style={{backgroundColor:"#1E3A8A", width:70,height:30, justifyContent:"center", alignItems:"center", marginTop:12, borderRadius:3}}>
-                        <Text style={{color:"#ffffff", fontSize:12}}>Delete</Text>
-                      </TouchableOpacity>
-              </View>
+
+
+
 
 
               <View style={{flexDirection:"row", justifyContent:"space-between", marginTop:50}}>
@@ -125,7 +263,7 @@ const Navigation = useNavigation();
                         </TouchableOpacity>   
               
                           <TouchableOpacity
-                          onPress={()=>Navigation.navigate("CampaignFinance")}
+                          onPress={saveStepTwo}
                           style={{height:55, width:"255", backgroundColor:"#1e3a8a", borderRadius:6, justifyContent:"center", alignItems:"center"}}>
                           <Text style={{color:"#ffffff", fontSize:16}}>Save & Continue</Text>
                         </TouchableOpacity>
@@ -138,7 +276,8 @@ const Navigation = useNavigation();
 
     </View>
   )
-}
+   }
+
 
 export default CampaignGallery
 
@@ -160,6 +299,52 @@ const Styles = {
     flexDirection:"row",
     gap:6,
     alignItems:"center",
+  },
+   videoCard: {
+    backgroundColor: '#EEF2FB',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+
+  label: {
+    fontSize: 13,
+    marginBottom: 6,
+    color: '#111',
+  },
+
+  input: {
+    height: 50,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    marginBottom: 15,
+    color: '#111',
+  },
+
+  descriptionInput: {
+    height: 120,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    textAlignVertical: 'top',
+    color: '#111',
+  },
+
+  deleteButton: {
+    marginTop: 15,
+    backgroundColor: '#2747A6',
+    width: 80,
+    height: 35,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  deleteText: {
+    color: '#fff',
+    fontWeight: '600',
   },
 
 

@@ -2,10 +2,53 @@ import { View, Text, Image, TextInput, ScrollView, TouchableOpacity } from 'reac
 import StepForm from '../components/StepForm';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
+import firestore from '@react-native-firebase/firestore';
+import auth from '@react-native-firebase/auth';
+
+
+
+
 
 
 const AddButton = () => {
 const Navigation = useNavigation();
+
+const saveStepOne = async () => {
+  try{
+    const user = auth().currentUser;
+    if(!user){
+      console.log("No user is currently signed in.");
+      return;
+    }
+
+    const campaignRef = firestore().collection('campaigns').doc();
+
+    await campaignRef.set({
+      ownerId: user.uid,
+
+      information:{
+        name: form.name,
+        description: form.description,
+        socialLinks: socialLinks.map(item =>({
+          icon:item.icon,
+          url:item.url,
+        })),
+
+      },
+      status: 'draft',
+      createdAt: firestore.FieldValue.serverTimestamp(),
+      updatedAt: firestore.FieldValue.serverTimestamp(),
+    });
+    console.log("Step one Data Save Successfully");
+    Navigation.navigate('CampaignGallery', {campaignId:campaignRef.id,});
+
+  }catch(error){
+    console.log("Error saving step one data:", error);
+  }
+
+};
+
+
 
   return (
     <View style={Styles.container}>
@@ -161,7 +204,7 @@ const Navigation = useNavigation();
           </TouchableOpacity>   
 
             <TouchableOpacity
-            onPress={()=>Navigation.navigate("CampaignGallery")}
+            onPress={saveStepOne}
             style={{height:55, width:"255", backgroundColor:"#1e3a8a", borderRadius:6, justifyContent:"center", alignItems:"center"}}>
             <Text style={{color:"#ffffff", fontSize:16}}>Save & Continue</Text>
           </TouchableOpacity>

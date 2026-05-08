@@ -10,6 +10,49 @@ import BottomButton from '../components/BottomButton';
 
 const CampaignFinance = () => {
 
+
+  const saveStepThree = async  () => {
+    try{
+      const {campaignId} = route.params;
+
+      if (!camapignId) {
+        console.log('campaign Id not found');
+        return;
+      }
+
+      await firestore()
+      .collection('campaigns')
+      .doc(campaignId)
+      .set({
+        finance:{
+          currency: form.currency,
+          goalCryptoAmount: form.goalCryptoAmount,
+          goalUsAmount: form.goalUsAmount,
+          startDate: form.startDate,
+          endDate: form.endDate,
+          walletAddress: form.walletAddress,
+          publishAutomatically: form.publishAutomatically,
+        },
+
+        status: 'active',
+        completedStep:3,
+
+        updatedAt: firestore.FieldValue.serverTimestamp(),
+      },
+      {merge:true},
+    );
+
+    console.log('campaign steps completed successfully');
+    Navigation.navigate('CampaignDetail', { campaignId });
+
+      }catch(error){
+        console.log('Error saving step three data:', error);
+      }
+      
+    
+  };
+
+
   const Navigation = useNavigation();
 
   
@@ -41,7 +84,7 @@ const CampaignFinance = () => {
         </Text>
       </View>
           <ScrollView showsVerticalScrollIndicator={false}
-          contentContainerStyle={{paddingBottom:40}}>
+          contentContainerStyle={{paddingBottom:40}}> 
             
       <StepForm currentStep={3}/>
 
@@ -73,6 +116,8 @@ const CampaignFinance = () => {
           </View>
       </View>
 
+
+
       <View style={Styles.currencyChanger}>
         <TextInput
         placeholder="BTC  10000"
@@ -87,6 +132,8 @@ const CampaignFinance = () => {
         />
 
       </View>
+
+
 
       <View style={Styles.ServiceFee}>
         
@@ -162,7 +209,7 @@ const CampaignFinance = () => {
 
           </View>
 
-          <BottomButton nextScreen={"CampaignDisconnectWallet"}/>
+          <BottomButton onpress={saveStepThree}/>
 
 
 
