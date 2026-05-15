@@ -93,8 +93,7 @@ const Navigation = useNavigation();
                 </View>
 
                 )}
-
-            
+      
 
             </ImageBackground>
 
