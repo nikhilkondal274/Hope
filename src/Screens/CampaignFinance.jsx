@@ -5,17 +5,71 @@ import StepForm from '../components/StepForm';
 import CurrencySelector from '../components/CurrencySelector'
 import CheckBox from '@react-native-community/checkbox';
 import BottomButton from '../components/BottomButton';
+import firestore from '@react-native-firebase/firestore';
 
 
 
-const CampaignFinance = () => {
+
+
+
+
+  const CampaignFinance = ({ route }) => {   []
+
+    const BTC_RATE = 111647.50;
+
+    const handleBtcChange = value => {
+      const btcValue = parseFloat(value) || 0;
+      const usdValue = btcValue*BTC_RATE;
+
+      setForm({
+        ...form,
+        goalCryptoAmount: value,
+        goalUsAmount: usdValue.toFixed(2),
+      });
+    };
+
+    const handleUsdChange = value => {
+      const usdValue = parseFloat(value) ||0;
+      const btcValue = usdValue / BTC_RATE;
+
+      setForm({
+        ...form,
+        goalUsAmount: value,
+        goalCryptoAmount: btcValue.toFixed(6),
+      });
+    };
+
+
+
+
+  const [form, setForm] = useState({
+  currency: '',
+  goalCryptoAmount: '',
+  goalUsAmount: '',
+  startDate: '',
+  endDate: '',
+  walletAddress: '',
+  publishAutomatically: false,
+  
+});
+
+
+
+const handleChange = (key, value) => {
+  setForm({
+    ...form,
+    [key]: value,
+  });
+};
+
+
 
 
   const saveStepThree = async  () => {
     try{
-      const {campaignId} = route.params;
-
-      if (!camapignId) {
+      
+      const { campaignId } = route.params;
+      if (!campaignId) {
         console.log('campaign Id not found');
         return;
       }
@@ -25,6 +79,7 @@ const CampaignFinance = () => {
       .doc(campaignId)
       .set({
         finance:{
+          
           currency: form.currency,
           goalCryptoAmount: form.goalCryptoAmount,
           goalUsAmount: form.goalUsAmount,
@@ -43,7 +98,9 @@ const CampaignFinance = () => {
     );
 
     console.log('campaign steps completed successfully');
-    Navigation.navigate('CampaignDetail', { campaignId });
+
+
+    Navigation.navigate('CampaignDetail', { campaignId: campaignId });
 
       }catch(error){
         console.log('Error saving step three data:', error);
@@ -55,8 +112,6 @@ const CampaignFinance = () => {
 
   const Navigation = useNavigation();
 
-  
-  const [remember, setRemember] = useState(false)
 
   return (
 
@@ -121,6 +176,9 @@ const CampaignFinance = () => {
       <View style={Styles.currencyChanger}>
         <TextInput
         placeholder="BTC  10000"
+        value={form.goalCryptoAmount}
+        onChangeText={handleBtcChange}
+        keyboardType="numeric"
         style={{width:140,height:40, borderWidth:1,borderColor:"#C3C3C3", borderRadius:5,paddingHorizontal:12}}
         />
 
@@ -128,6 +186,9 @@ const CampaignFinance = () => {
 
         <TextInput
         placeholder="USD  65000"
+        value={form.goalUsAmount}
+        onChangeText={handleUsdChange}
+        keyboardType="numeric"
         style={{width:140,height:40, borderWidth:1,borderColor:"#C3C3C3", borderRadius:5,paddingHorizontal:12}}
         />
 
@@ -172,18 +233,30 @@ const CampaignFinance = () => {
 
           <View>
           <Text>Start Date</Text>
+
         <View style={{flexDirection:"row", alignItems:"center", width:154,height:40, borderWidth:1,borderColor:"#C3C3C3", borderRadius:5,paddingHorizontal:12}}>
           <Image source={require('../assets/Calendr.png')} style={{height:18, width:18}}/>
-          <TextInput placeholder=" Select Date"/>
+
+
+          <TextInput placeholder=" Select Date"
+          value={form.startDate}
+          keyboardType="number-pad"
+          onChangeText={text => handleChange('startDate', text)}
+          />
 
         </View>
         </View>
 
           <View>
           <Text>End Date</Text>
-        <View style={{flexDirection:"row", alignItems:"center", width:154,height:40, borderWidth:1,borderColor:"#C3C3C3", borderRadius:5,paddingHorizontal:12}}>
+        <View style={{flexDirection:"row", alignItems:"center", width:154,height:40, borderWidth:1,borderColor:"#c3c3c3", borderRadius:5,paddingHorizontal:12}}>
           <Image source={require('../assets/Calendr.png')} style={{height:18, width:18}}/>
-          <TextInput placeholder=" Select Date"/>
+
+          <TextInput placeholder=" Select Date"
+          value={form.endDate}
+          keyboardType="number-pad"
+          onChangeText={text => handleChange('endDate', text)}
+          />
 
         </View>
         </View>
@@ -198,8 +271,10 @@ const CampaignFinance = () => {
           <View style={Styles.CheckBoxContainer}>
 
             <CheckBox
-            value={remember}
-            onValueChange={setRemember}
+            value={form.publishAutomatically}
+            onValueChange={
+              value => handleChange('publishAutomatically', value)
+            }
             tintColors={{ true: "#1E3A8A", false: "gray" }}
             
 

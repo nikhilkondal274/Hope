@@ -1,9 +1,14 @@
 import { View, Text, Image, TextInput, ScrollView, TouchableOpacity } from 'react-native';
 import StepForm from '../components/StepForm';
-import React from 'react';
+import {useState} from 'react';
 import { useNavigation } from '@react-navigation/native';
-import firestore from '@react-native-firebase/firestore';
+import Fbb from '../assets/Fbb.svg';
+import Twitterx from '../assets/Twitterx.svg';
+import Yttt from '../assets/Yttt.svg';
+import Mail from '../assets/Mail.svg';
 import auth from '@react-native-firebase/auth';
+import firestore from '@react-native-firebase/firestore';
+import firebase from '@react-native-firebase/app';
 
 
 
@@ -13,39 +18,52 @@ import auth from '@react-native-firebase/auth';
 const AddButton = () => {
 const Navigation = useNavigation();
 
+const [form, setForm] = useState({
+  name:'',
+  description:'',
+  socialLinks:[],
+})
+
+
+
 const saveStepOne = async () => {
-  try{
+  try {
     const user = auth().currentUser;
-    if(!user){
-      console.log("No user is currently signed in.");
+
+    if (!user) {
+      console.log('No user is currently signed in.');
       return;
     }
 
-    const campaignRef = firestore().collection('campaigns').doc();
+    const campaignRef = firestore()
+      .collection('campaigns')
+      .doc();
 
     await campaignRef.set({
       ownerId: user.uid,
 
-      information:{
-        name: form.name,
-        description: form.description,
-        socialLinks: socialLinks.map(item =>({
-          icon:item.icon,
-          url:item.url,
+      information: {
+        name: form?.name || '',
+        description: form?.description || '',
+        socialLinks: (form?.socialLinks || []).map(item => ({
+          icon: item?.icon || '',
+          url: item?.url || '',
         })),
-
       },
-      status: 'draft',
-      createdAt: firestore.FieldValue.serverTimestamp(),
-      updatedAt: firestore.FieldValue.serverTimestamp(),
+
+      status: '',
+      createdAt: new Date(),
+      updatedAt: new Date(),
     });
-    console.log("Step one Data Save Successfully");
-    Navigation.navigate('CampaignGallery', {campaignId:campaignRef.id,});
 
-  }catch(error){
-    console.log("Error saving step one data:", error);
+    console.log('Step one Data Save Successfully');
+
+    Navigation.navigate('CampaignGallery', {
+      campaignId: campaignRef.id,
+    });
+  } catch (error) {
+    console.log('Error saving step one data:', error);
   }
-
 };
 
 
@@ -89,6 +107,8 @@ const saveStepOne = async () => {
           <Text>Name</Text>
           <TextInput
             placeholder="Campaign Test Title"
+            value={form.name}
+            onChangeText={(text) => setForm({...form, name: text})}
             style={{
               width: '100%',
               height: 54,
@@ -106,6 +126,8 @@ const saveStepOne = async () => {
               placeholder=" Enter Here"
               multiline={true}
               textAlignVertical="top"
+              value={form.description}
+              onChangeText={(text) => setForm({...form, description: text})}
               style={{
                 width: '100%',
                 height: 152,
@@ -124,7 +146,7 @@ const saveStepOne = async () => {
 
           <View style={Styles.row}>
             <Text style={Styles.icon}>
-              <Image source={require('../assets/fb.png')} />
+              <Fbb  height={18} width={18} />
             </Text>
             <TextInput
               placeholder="https://www.facebook.com/"
@@ -137,7 +159,7 @@ const saveStepOne = async () => {
 
           <View style={Styles.row}>
             <Text style={Styles.icon}>
-              <Image source={require('../assets/x.png')} />
+              <Twitterx height={18} width={18}/>
             </Text>
             <TextInput
               placeholder="https://twitter.com/"
@@ -150,7 +172,7 @@ const saveStepOne = async () => {
 
           <View style={Styles.row}>
             <Text style={Styles.icon}>
-              <Image source={require('../assets/yt.png')} />
+              <Yttt height={18} width={18} />
             </Text>
             <TextInput
               placeholder="https://www.youtube.com/"
@@ -163,7 +185,7 @@ const saveStepOne = async () => {
 
           <View style={Styles.row}>
             <Text style={Styles.icon}>
-              <Image source={require('../assets/gmai.png')} />
+              <Mail height={18} width={18}/>
             </Text>
             <TextInput
               placeholder="https://www.youtube.com/"

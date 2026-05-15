@@ -58,48 +58,111 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
   
 const signInWithGoogle = async () => {
   try {
-
     await GoogleSignin.hasPlayServices();
-    
+
     await GoogleSignin.signOut();
-    await GoogleSignin.signIn(); 
-  
 
+    const userInfo = await GoogleSignin.signIn();
 
-
-    const { idToken } = await GoogleSignin.getTokens();
-    
+    const idToken = userInfo?.data?.idToken || userInfo?.idToken;
 
     if (!idToken) {
       throw new Error('No ID token found');
     }
-    
 
-    //  Firebase login
-    const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-    const userCredential = await auth().signInWithCredential(googleCredential);
+    const googleCredential =
+      auth.GoogleAuthProvider.credential(idToken);
+
+    const userCredential =
+      await auth().signInWithCredential(googleCredential);
 
     const user = userCredential.user;
 
-    const userRef = firestore().collection('users').doc(user.uid);
-    const userDoc = await userRef.get();
 
-    if (userDoc.exists && userDoc.data()) {
-        const existingUser = userDoc.data();
+    let existingUser = null;
 
-        await AsyncStorage.setItem('user', JSON.stringify(existingUser));
+    // 1. Check users by UID
+    const donorDoc = await firestore()
+      .collection('users')
+      .doc(user.uid)
+      .get();
 
-        await AsyncStorage.setItem('isLoggedIn', 'true');
+    if (donorDoc.exists && donorDoc.data()) {
+      existingUser = {
+        id: donorDoc.id,
+        role: donorDoc.data().role || 'donor',
+        collectionName: 'users',
+        ...donorDoc.data(),
+      };
+    }
 
-        if (existingUser.role === 'campaign_creator') {
-          navigation.replace('CreateCampaignProfile');
-        } else {
-          navigation.replace('Navbar');
-        }
-      }  else {
-      //  NEW USER
-      console.log('New user → Signup screen');
+    // 2. Check users by email
+    if (!existingUser) {
+      const ownerDoc = await firestore()
+        .collection('campaignOwners')
+        .doc(user.uid)
+        .get();
 
+      if (ownerDoc.exists && ownerDoc.data()) {
+        existingUser = {
+          id: ownerDoc.id,
+          role: 'campaign_creator',
+          collectionName: 'campaignOwners', 
+          ...ownerDoc.data(),
+        };
+      }
+    }
+
+    // 3. Check campaignOwners by UID
+    if (!existingUser) {
+      const donorEmailSnap = await firestore()
+        .collection('users')
+        .where('email', '==', user.email)
+        .limit(1)
+        .get();
+
+      if (!donorEmailSnap.empty) {
+        const doc = donorEmailSnap.docs[0];
+
+        existingUser = {
+          id: doc.id,
+          role: doc.data().role || 'donor',
+          collectionName: 'users',
+          ...doc.data(),
+        };
+      }
+    }
+
+    // 4. Check campaignOwners by email
+   if (!existingUser) {
+      const ownerEmailSnap = await firestore()
+        .collection('campaignOwners')
+        .where('email', '==', user.email)
+        .limit(1)
+        .get();
+
+      if (!ownerEmailSnap.empty) {
+        const doc = ownerEmailSnap.docs[0];
+
+        existingUser = {
+          id: doc.id,
+          role: 'campaign_creator',
+          collectionName: 'campaignOwners',
+          ...doc.data(),
+        };
+      }
+    }
+
+    if (existingUser) {
+      await AsyncStorage.setItem('user', JSON.stringify(existingUser));
+      await AsyncStorage.setItem('isLoggedIn', 'true');
+
+      if (existingUser.role === 'campaign_creator') {
+        navigation.navigate('campaign');
+      } else {
+        navigation.navigate('Navbar');
+      }
+    } else {
       navigation.replace('SignupScreen', {
         uid: user.uid,
         email: user.email || '',
@@ -108,12 +171,10 @@ const signInWithGoogle = async () => {
         provider: 'google',
       });
     }
-
   } catch (error) {
     console.log('Google Sign In Error:', error);
   }
 };
-
 
 
 

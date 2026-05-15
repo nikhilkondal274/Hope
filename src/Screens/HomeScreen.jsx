@@ -23,6 +23,7 @@ const HomeScreen = ({}) => {
   const [loading, setLoading] = useState(false);
 
 
+
   useEffect(() => {
     const unsubscribe = firestore()
     .collection('campaigns')
@@ -45,25 +46,39 @@ const HomeScreen = ({}) => {
   }, []);
 
 
-  const renderCampaign = ({ item }) => {
-    return(
-      <TouchableOpacity style={Styles.cardThree}>
+  const renderCampaign = ({item}) => {
+  return (
+    <TouchableOpacity style={Styles.cardThree}>
 
-        {item.image ?(
-          <Image source={{uri: item.image}} style={Styles.imageIcon}/>
-        ): null }
+      {item.gallery?.images?.[0] ? (
+        <Image
+          source={{uri: item.gallery.images[0]}}
+          style={Styles.imageIcon}
+        />
+      ) : null}
 
-        <Text style={Styles.titleNew}>{item.title}</Text>
-        <Text style={Styles.description}>{item.description}</Text>
+      <Text style={Styles.titleNew}>
+        {item.information?.name || 'No title'}
+      </Text>
+ 
+      <Text style={Styles.description}>
+        {item.information?.description || 'No description'}
+      </Text>
 
-        <View style={Styles.row}>
-          <Text style={Styles.amounts}>₹{item.amount}</Text>
-          <Text style={Styles.status}>{item.status || 'Active'}</Text>
-        </View>
+      <View style={Styles.row}>
+        <Text style={Styles.amounts}>
+          ₹{item.amount || '0'}
+        </Text>
 
-      </TouchableOpacity>
-    );
-  };
+        <Text style={Styles.status}>
+          {item.status || 'Active'}
+        </Text>
+      </View>
+
+    </TouchableOpacity>
+  );
+};
+
 
   if (loading) {
     return(
@@ -301,7 +316,7 @@ const HomeScreen = ({}) => {
         keyExtractor={item => item.id}
         renderItem={renderCampaign}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: 100}}
+        contentContainerStyle={{paddingBottom: 10}}
         ListEmptyComponent={
           <Text style={Styles.emptyText}>No campaigns available</Text>
         }

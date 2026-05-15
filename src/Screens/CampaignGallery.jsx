@@ -21,7 +21,9 @@ const [images, setImages] = useState([
 
 
 
-const [videos, setVideos] = useState([
+
+
+const [videos, setVideos] = useState([  
   {
   id:1,
   videoUrl:'',
@@ -71,6 +73,7 @@ const deleteVideo = id => {
       console.log('Campaign ID not found');
       return;
     }
+    
 
     await firestore()
       .collection('campaigns')
@@ -91,12 +94,13 @@ const deleteVideo = id => {
 
     console.log('Step Two Data Save Successfully');
 
-    navigation.navigate('campaignFinance', { campaignId });
+    navigation.navigate('CampaignFinance', { campaignId });
   } catch (error) {
     console.log('Error saving step two data:', error);
   }
 };
  
+
 
 
 
@@ -151,7 +155,7 @@ const deleteVideo = id => {
                   contentContainerStyle={{paddingBottom:20}}
                   showsVerticalScrollIndicator={false}>
 
-              <StepForm currentStep = {2}/> 
+              <StepForm currentStep = {2}/>   
 
               <View style={Styles.uploadImage}>
                 <Text style={{fontSize:17, fontWeight:"semibold"}}>Upload Image</Text>
@@ -182,7 +186,7 @@ const deleteVideo = id => {
 
 
 
-              <View style={{flexDirection:"row", justifyContent:"space-between", marginTop:10}}>
+              <View style={{flexDirection:"row", justifyContent:"space-between", marginTop:20, marginBottom:10}}>
                 <Text>Add Video</Text>
 
                 <TouchableOpacity onPress={addMore} style={Styles.MoreBtn} >

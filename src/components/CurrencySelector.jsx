@@ -19,6 +19,7 @@ const currencies = [
 
 
 
+
   return (
     <View style={Styles.container}>
      

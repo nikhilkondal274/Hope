@@ -14,6 +14,8 @@ const CampaignDetail = () => {
     { id: 4, img: require("../assets/smile.png") },
   ];
 
+  
+
 
 const Navigation = useNavigation();
 
@@ -92,8 +94,10 @@ const Navigation = useNavigation();
 
                 )}
 
+            
 
             </ImageBackground>
+
 
                 
             </View>

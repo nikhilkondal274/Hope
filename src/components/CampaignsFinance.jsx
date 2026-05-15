@@ -1,6 +1,10 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 
+
+
+
+
 const CampaignsFinance = () => {
 
 const financeData = [
@@ -46,7 +50,7 @@ const financeData = [
         Styles.row,
         index !== financeData.length - 1 && Styles.border,
       ]}
-    >
+    >   
       <Text style={Styles.label}>{item.label}</Text>
 
       {/* Right Side Content */}
@@ -151,4 +155,4 @@ const Styles = {
   },
 
 
-}
+} 

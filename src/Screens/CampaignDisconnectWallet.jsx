@@ -140,6 +140,7 @@ const CampaignDisconnectWallet = () => {
         
 
         </View>
+        
 
         <TouchableOpacity style={Styles.BorderBtn}>
           <Text style={{color:"#1E3A8A", fontWeight:700}}>Disconnect  wallet</Text>
