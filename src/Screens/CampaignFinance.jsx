@@ -37,8 +37,11 @@ import firestore from '@react-native-firebase/firestore';
         goalUsAmount: value,
         goalCryptoAmount: btcValue.toFixed(6),
       });
+      
     };
+    
 
+     
 
 
 
@@ -87,6 +90,7 @@ const handleChange = (key, value) => {
           endDate: form.endDate,
           walletAddress: form.walletAddress,
           publishAutomatically: form.publishAutomatically,
+          raisedAmount: 10,
         },
 
         status: 'active',

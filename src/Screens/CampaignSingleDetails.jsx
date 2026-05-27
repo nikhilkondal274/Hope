@@ -2,11 +2,11 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import DetailPage from '../components/DetailPage'
 
-const CampaignSingleDetails = () => {
+const CampaignSingleDetails = ({route, navigation}) => {
   return (
     <View style={{ flex: 1 }} >
       
-      <DetailPage/>
+      <DetailPage route={route} navigation={navigation}/>
       
     </View>
   )

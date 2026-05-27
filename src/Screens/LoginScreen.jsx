@@ -164,7 +164,7 @@ const signInWithGoogle = async () => {
       }
     } else {
       navigation.replace('SignupScreen', {
-        uid: user.uid,
+        uid: user.uid, 
         email: user.email || '',
         name: user.displayName || '',
         photoURL: user.photoURL || '',

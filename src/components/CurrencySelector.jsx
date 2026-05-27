@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity, Image } from "react-native";
 
 
-const CurrencySelector = () => {
+const CurrencySelector = () => {      
 
 const [selected, setSelected] = useState("btc");
 

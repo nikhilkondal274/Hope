@@ -1,5 +1,7 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text, ActivityIndicator } from 'react-native'
+import { useState, useEffect } from 'react';
+import auth from "@react-native-firebase/auth";
+import firestore from '@react-native-firebase/firestore';
 
 
 const InfoRow = ({ label, value }) => {
@@ -14,15 +16,57 @@ const InfoRow = ({ label, value }) => {
 
 
 const BioData = () => {
+
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(()=> {
+    const getProfile = async () => {
+      try{
+        const uid = auth().currentUser?.uid;
+
+        if(!uid){
+          setLoading(false);
+          return;
+        }
+
+        const doc = await firestore()
+        .collection('users')
+        .doc(uid)
+        .get();
+
+        if(doc.exists) {
+          setProfile(doc.data());
+        }
+
+      }catch (error){
+        console.log('Error fetching profile:', error);
+      }finally{
+        setLoading(false);
+      }
+    };
+
+    getProfile();
+
+  },[]);
+
+  if (loading){
+    return <ActivityIndicator size="large" color="#0000ff" />;
+  }
+
+
+
+
   return (
     <View >
     <View style={Styles.card}>
-      <InfoRow label="Phone Number" value="626-868-9284" />
-      <InfoRow label="Company Name" value="Food Care Official" />
+      <InfoRow label="Phone Number" value={profile?.phone || 'Not added'}  />
+      <InfoRow label="Company Name" value={profile?.companyName || 'Not added'}/>
       <InfoRow label="Address" value="1200 Hope Street, Washington, DC 20005, USA" />
-      <InfoRow label="Website URL" value="www.foodcareofficial.com" />
-      <InfoRow label="Founded Year" value="2006" />
-      <InfoRow label="About Company" value="A food campaign company works to fight hunger by organizing donation drives, fundraising events, and community programs to provide meals to people in need. " />
+      <InfoRow label="Website URL" value={profile?.photoURL
+ || 'Not added'} />
+      <InfoRow label="Founded Year" value={profile?.foundedYear || 'Not added'}/>
+      <InfoRow label="About Company" value={profile?.aboutCompany || 'Not added'}/>
 
     </View>
     </View>

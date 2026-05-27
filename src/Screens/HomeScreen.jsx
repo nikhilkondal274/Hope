@@ -9,15 +9,18 @@ import Eth from '../assets/Eth.svg';
 import auth from "@react-native-firebase/auth";
 import SearchBar from '../components/SearchBar';
 import firestore from '@react-native-firebase/firestore';
+import CampaignList from '../components/CampaignList';
   
 
 
 const HomeScreen = ({}) => {
 
-  
+  const user = auth().currentUser;
+
+
+
   const [selected, setSelected] = useState('donor');
   const navigation = useNavigation();
-  const user = auth().currentUser;
   const [users, setUsers] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -46,38 +49,9 @@ const HomeScreen = ({}) => {
   }, []);
 
 
-  const renderCampaign = ({item}) => {
-  return (
-    <TouchableOpacity style={Styles.cardThree}>
 
-      {item.gallery?.images?.[0] ? (
-        <Image
-          source={{uri: item.gallery.images[0]}}
-          style={Styles.imageIcon}
-        />
-      ) : null}
-
-      <Text style={Styles.titleNew}>
-        {item.information?.name || 'No title'}
-      </Text>
  
-      <Text style={Styles.description}>
-        {item.information?.description || 'No description'}
-      </Text>
-
-      <View style={Styles.row}>
-        <Text style={Styles.amounts}>
-          ₹{item.amount || '0'}
-        </Text>
-
-        <Text style={Styles.status}>
-          {item.status || 'Active'}
-        </Text>
-      </View>
-
-    </TouchableOpacity>
-  );
-};
+    
 
 
   if (loading) {
@@ -87,6 +61,8 @@ const HomeScreen = ({}) => {
       </View>
     );
   }
+
+  
 
 
 
@@ -308,20 +284,9 @@ const HomeScreen = ({}) => {
 
       </View>
 
-          <View style={Styles.containerTwo}>
-      <Text style={Styles.heading}>Campaigns</Text>
+          
 
-      <FlatList
-        data={campaigns}
-        keyExtractor={item => item.id}
-        renderItem={renderCampaign}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: 10}}
-        ListEmptyComponent={
-          <Text style={Styles.emptyText}>No campaigns available</Text>
-        }
-      />
-       </View>
+       <CampaignList onCardPress={(item) => navigation.navigate("CampaignSingleDetails", { item })} />
           
 
       </ScrollView>
@@ -433,7 +398,8 @@ card:{
   row:{
     flexDirection:"row",
     alignItems:"center",
-    marginBottom:15
+    marginBottom:15,
+    gap:10,
   },
 
   icon:{
@@ -497,13 +463,13 @@ card:{
   cardThree:{
     backgroundColor: '#fff',
     borderRadius: 14,
-    padding: 14,
     marginTop: 10,
+    
     
   },
 
   image: {
-    width: '100%',
+    width: "100%",
     height: 170,
     borderRadius: 12,
     marginBottom: 12,
@@ -548,6 +514,24 @@ card:{
     marginTop: 40,
     color: '#777',
   },
+
+  imageIcon: {
+  width: "100%",
+  height: 110,
+  borderTopLeftRadius: 10,
+borderTopRightRadius: 10,
+},
+
+rowNew:{
+
+  borderWidth:0.5,
+  borderColor:"#ddd",
+  borderRadius:16,
+  padding:10,
+
+}
+
+
   
 
 };

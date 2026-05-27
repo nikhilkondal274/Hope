@@ -74,6 +74,7 @@ const deleteVideo = id => {
       return;
     }
     
+    
 
     await firestore()
       .collection('campaigns')

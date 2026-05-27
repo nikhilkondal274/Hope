@@ -8,7 +8,7 @@ import Yttt from '../assets/Yttt.svg';
 import Mail from '../assets/Mail.svg';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
-import firebase from '@react-native-firebase/app';
+
 
 
 
@@ -21,7 +21,7 @@ const Navigation = useNavigation();
 const [form, setForm] = useState({
   name:'',
   description:'',
-  socialLinks:[],
+  socialLinks:'',
 })
 
 
@@ -55,6 +55,7 @@ const saveStepOne = async () => {
       createdAt: new Date(),
       updatedAt: new Date(),
     });
+
 
     console.log('Step one Data Save Successfully');
 
@@ -179,7 +180,7 @@ const saveStepOne = async () => {
               style={Styles.input}
             />
             <Text style={Styles.delete}>
-              <Image source={require('../assets/delete.png')} />{' '}
+              <Image source={require('../assets/delete.png')} /> 
             </Text>
           </View>
 
@@ -192,7 +193,7 @@ const saveStepOne = async () => {
               style={Styles.input}
             />
             <Text style={Styles.delete}>
-              <Image source={require('../assets/delete.png')} />{' '}
+              <Image source={require('../assets/delete.png')} /> 
             </Text>
           </View>
 
@@ -206,7 +207,7 @@ const saveStepOne = async () => {
             />
 
             <Text style={Styles.deleteOne}>
-              <Image source={require('../assets/delete.png')} />{' '}
+              <Image source={require('../assets/delete.png')} /> 
             </Text>
 
           </View>

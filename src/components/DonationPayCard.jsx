@@ -9,17 +9,20 @@ const [remember, setRemember] = useState(false);
 
 
 
+
+
+
   return (
     <View>
       <View style={Styles.DonationCard}>
                     <View style={{flexDirection:"row",justifyContent:"space-between"}}>
                     <Text style={{color:"#0a0a0a", fontSize:14}}>Donation </Text>
-                    <Text style={{color:"#080808", fontSize:13}}>60% </Text>
+                    <Text style={{color:"#080808", fontSize:13}}>40% </Text>
                     </View>
 
                     <View style={Styles.progressBar}>
                         <View
-                                    style={[Styles.progressFill, { width: "60%" }]}
+                                    style={[Styles.progressFill, { width: "40%" }]}
                         
                                   />
 
@@ -27,6 +30,7 @@ const [remember, setRemember] = useState(false);
 
                     <View style={{flexDirection:"row",justifyContent:"space-between",marginTop:8}}>
                     <Text style={{color:"#0a0a0a", fontSize:10}}>Raised: BTC 600 ($3000.50)  </Text>
+                    
                     <Text style={{color:"#080808", fontSize:10}}>Goal: BTC 1000 ($3000.50)  </Text>
                     </View>
 

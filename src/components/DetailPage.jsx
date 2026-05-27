@@ -1,14 +1,51 @@
-import { View, Text, TouchableOpacity, Image, ImageBackground,StatusBar, ScrollView , TextInput } from 'react-native'
+import { View, Text, TouchableOpacity, Image, ImageBackground,StatusBar,ActivityIndicator,  ScrollView, } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import CampaignsFinance from '../components/CampaignsFinance'
 import DonationDetailCard from '../components/DonationDetailCard'
+import React, { useState, useEffect } from 'react'
+import firestore from '@react-native-firebase/firestore';
 import DonationPayCard from '../components/DonationPayCard'
 
 
 
 
 
-const DetailPage = () => {
+const DetailPage = ({route}) => {
+
+   const {campaignId} = route.params;
+
+  const [campaign, setCampaign] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(()=> {
+    const unsubscribe = firestore()
+    .collection('campaigns')
+    .doc(campaignId)
+    .onSnapshot(doc => {
+      if(doc.exists){
+        setCampaign({ id: doc.id, ...doc.data(),
+         });
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [campaignId]);
+
+  if (loading) {
+    return (
+      <View style={Styles.center}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  if (!campaign) {
+    return (
+      <View style={Styles.center}>
+        <Text>Campaign not found</Text>
+      </View>
+    );
+  }
 
     
   const data = [
@@ -16,7 +53,11 @@ const DetailPage = () => {
     { id: 2, title: "Background Image", img: require("../assets/boys.png") },
     { id: 3, img: require("../assets/Squad.png") },
     { id: 4, img: require("../assets/smile.png") },
+    
   ];
+
+  
+
 
 
 const Navigation = useNavigation();
@@ -63,7 +104,7 @@ const Navigation = useNavigation();
                     </View>
                     <View style={{position:"absolute", bottom:30, left:20, paddingHorizontal:10}}>
                         <Text style={{color:"#fff"}}>You donated </Text>
-                        <Text style={{fontSize:16, fontWeight:"bold", color:"#39DD62"}}>BTC 0.0012 ($512) </Text>
+                        <Text style={{fontSize:16, fontWeight:"bold", color:"#39DD62",right:6}}>  BTC {campaign?.finance?.raisedAmount ?? 0}  </Text>
                     </View>
                     <TouchableOpacity style={{position:"absolute", bottom:30, right:20, paddingHorizontal:10, backgroundColor:"#39dd62af", paddingVertical:6, borderRadius:4}}>
                         <Text style={{color:"#fff"}}>Completed</Text>
@@ -92,9 +133,9 @@ const Navigation = useNavigation();
       
     <View style={Styles.CampaignInfo}>
         <Text style={{fontSize:13, color:"#1E3A8A"}}>Campaigns Information </Text>
-        <Text style={{fontSize:14,marginTop:6}}>Awareness of ecosystem </Text>
+        <Text style={{fontSize:14,marginTop:6}}>{campaign.information?.name}</Text>
         
-        <Text style={{fontSize:12,color:"#5A5555"}}>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,  Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rho ...Read More</Text>
+        <Text style={{fontSize:12,color:"#5A5555"}}>{campaign.information?.description}</Text>
     </View>
 
     <View style={Styles.CampaignInfos}>
@@ -170,7 +211,7 @@ const Navigation = useNavigation();
         
         
 
-        <TouchableOpacity style={{height:55, borderColor:"#1E3A8A", borderWidth:1, borderRadius:8, marginTop:20, justifyContent:"center", alignItems:"center", marginTop:40}}>
+        <TouchableOpacity style={{height:55, borderColor:"#1E3A8A", borderWidth:2, borderRadius:8, marginTop:20, justifyContent:"center", alignItems:"center", marginTop:40}}>
             <Text style={{color:"#1E3A8A"}}>More Campaign</Text>
         </TouchableOpacity>
 
