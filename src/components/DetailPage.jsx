@@ -16,6 +16,8 @@ const DetailPage = ({route}) => {
 
   const [campaign, setCampaign] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+const Navigation = useNavigation();
 
   useEffect(()=> {
     const unsubscribe = firestore()
@@ -60,17 +62,15 @@ const DetailPage = ({route}) => {
 
 
 
-const Navigation = useNavigation();
-
-
 
 
   return (
      <View style={{ flex: 1 }} >
+      
 
      <StatusBar translucent backgroundColor="transparent" />
 
-
+    
  
     <View style={Styles.container}>
 
@@ -177,8 +177,8 @@ const Navigation = useNavigation();
             </View>
 
             <View style={{marginTop:22, flexShrink:1, marginLeft:10}}>
-              <Text style={{fontSize:12, fontWeight:700}} >Sed ut perspiciatis unde omnis iste natus</Text>
-              <Text style={{fontSize:10,marginTop:3}}>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</Text>
+              <Text style={{fontSize:12, fontWeight:700}} >{campaign.gallery?.videos?.[0]?.videoUrl}</Text>
+              <Text style={{fontSize:10,marginTop:3}}>{campaign.gallery?.videos?.[0]?.videoDescription}</Text>
             </View>
         </View>
 
@@ -197,7 +197,7 @@ const Navigation = useNavigation();
 
         </View>
 
-        <CampaignsFinance/>
+        <CampaignsFinance campaignId={campaignId}/>
 
         <View style={{marginTop:20}}>
             <View style={{flexDirection:"row", alignItems:"center"}}>

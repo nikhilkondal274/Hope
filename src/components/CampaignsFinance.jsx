@@ -1,40 +1,72 @@
-import { View, Text } from 'react-native'
+import { View, Text, ActivityIndicator } from 'react-native'
 import React from 'react'
+import { useState, useEffect } from 'react';
+import firestore from '@react-native-firebase/firestore';
 
 
 
 
 
-const CampaignsFinance = () => {
+
+const CampaignsFinance = ({campaignId}) => {
+
+  const [details, setDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(()=>{
+    if(!campaignId) return;
+
+    const unsubscribe = firestore()
+    .collection('campaigns')
+    .doc(campaignId)
+    .onSnapshot(doc => {
+      if(doc.exists){
+        setDetails({id: doc.id, ...doc.data()});
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [campaignId]);
+
+  if(loading){
+    return <ActivityIndicator size="large" />
+  }
+
+  const finance = details?.finance||{};
 
 const financeData = [
   {
     label: "Currency",
     type: "currency",
-    value: "BTC",
+    value: finance.currency || 'N/A',
   },
   {
     label: "Goal",
-    value: "BTC 10,000 ⇄ $1115800000",
+    value: `${finance.currency || ''} ${finance.goalCryptoAmount || 0} ⇄ $${finance.goalUsAmount || 0}`,
   },
+
   {
     label: "Platform Fee",
     type: "fee",
     value: "0.05%",
-    extra: "BTC 5 ⇄ USD 557900",
+    extra: `${finance.currency || ''} ${finance.platformFeeCrypto || 0} ⇄ USD ${finance.platformFeeUsd || 0}`,
   },
+
   {
     label: "Transaction Hash",
     type: "link",
-    value: "0x7d2a62b4abd5b63ac467c3262423d9f",
+    value: finance.transactionHash || 'N/A',
   },
+
   {
     label: "Start Date",
-    value: "29 Nov, 2025",
+    value: finance.startDate || 'N/A',
   },
+
   {
     label: "End Date",
-    value: "01 Jan, 2026",
+    value: finance.endDate || 'N/A',
   },
 ];
 

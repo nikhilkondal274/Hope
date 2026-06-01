@@ -126,7 +126,7 @@ useEffect(() => {
 
 
     
-    console.log('RAISED:', item.finance?.raisedAmount);
+   
    
 
 
