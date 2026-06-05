@@ -83,15 +83,6 @@ const navigation = useNavigation();
 
 
 
-
-
-
-
-
-
-
-
-
 useEffect(() => {
     const unsubscribe = firestore()
     .collection('campaigns')
@@ -123,11 +114,6 @@ useEffect(() => {
 
     const progressWidth = goal > 0 
     ? Math.min((raised / goal) * 100, 100) : 0;
-
-
-    
-   
-   
 
 
 

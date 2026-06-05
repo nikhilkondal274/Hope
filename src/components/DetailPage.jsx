@@ -3,8 +3,11 @@ import { useNavigation } from '@react-navigation/native'
 import CampaignsFinance from '../components/CampaignsFinance'
 import DonationDetailCard from '../components/DonationDetailCard'
 import React, { useState, useEffect } from 'react'
+import Share from '../assets/Share.svg'
+import BackBtn from '../assets/BackBtn.svg'
 import firestore from '@react-native-firebase/firestore';
 import DonationPayCard from '../components/DonationPayCard'
+import { Shadow } from 'react-native-shadow-2';
 
 
 
@@ -17,7 +20,7 @@ const DetailPage = ({route}) => {
   const [campaign, setCampaign] = useState(null);
   const [loading, setLoading] = useState(true);
   
-const Navigation = useNavigation();
+const navigation = useNavigation();
 
   useEffect(()=> {
     const unsubscribe = firestore()
@@ -35,7 +38,7 @@ const Navigation = useNavigation();
 
   if (loading) {
     return (
-      <View style={Styles.center}>
+      <View style={Styles.loadingCircle}>
         <ActivityIndicator size="large" />
       </View>
     );
@@ -53,7 +56,7 @@ const Navigation = useNavigation();
   const data = [
     { id: 1, title: "Banner Image", img: require("../assets/boy.png") },
     { id: 2, title: "Background Image", img: require("../assets/boys.png") },
-    { id: 3, img: require("../assets/Squad.png") },
+    { id: 3,  img: require("../assets/Squad.png") },
     { id: 4, img: require("../assets/smile.png") },
     
   ];
@@ -68,11 +71,16 @@ const Navigation = useNavigation();
      <View style={{ flex: 1 }} >
       
 
-     <StatusBar translucent backgroundColor="transparent" />
+     <StatusBar
+     
+     translucent backgroundColor="transparent" /> 
 
+    <ScrollView
+    stickyHeaderIndices={[1]}
     
+    showsVerticalScrollIndicator={false}>
  
-    <View style={Styles.container}>
+    
 
 
         <ImageBackground
@@ -85,7 +93,7 @@ const Navigation = useNavigation();
         
       <View style={Styles.AddCampaign}>
                       <TouchableOpacity
-                      onPress={() => Navigation.goBack()}
+                      onPress={() => navigation.goBack()}
                         style={{
                           height: 38,
                           width: 38,
@@ -94,41 +102,48 @@ const Navigation = useNavigation();
                           borderColor: '#c7c8c8',
                           justifyContent: 'center',
                           alignItems: 'center',
-                          backgroundColor:"#ffffff62"
+                          backgroundColor:"#ffffff42"
                         }}
                       >
-                        <Image source={require('../assets/Backbtn.png')} />
+                        <BackBtn height={16} width={16} />
                       </TouchableOpacity>
               
                       
                     </View>
+
+  
+
                     <View style={{position:"absolute", bottom:30, left:20, paddingHorizontal:10}}>
                         <Text style={{color:"#fff"}}>You donated </Text>
                         <Text style={{fontSize:16, fontWeight:"bold", color:"#39DD62",right:6}}>  BTC {campaign?.finance?.raisedAmount ?? 0}  </Text>
                     </View>
+                    
                     <TouchableOpacity style={{position:"absolute", bottom:30, right:20, paddingHorizontal:10, backgroundColor:"#39dd62af", paddingVertical:6, borderRadius:4}}>
+
                         <Text style={{color:"#fff"}}>Completed</Text>
                     </TouchableOpacity>
 
-                    <View>
-                      <DonationPayCard />
+
+
+                     </ImageBackground>
+
+
+
+                    <View style={Styles.cardArea}>
+
+                      
+
+                      <DonationPayCard item={campaign} />
+                        
+                       
+                      
+                      
                     </View>
 
-                
 
 
 
 
-                    </ImageBackground>
-                    
-    </View>
-
-    <ScrollView showsVerticalScrollIndicator={false}
-     contentContainerStyle={{ paddingBottom: 40 }}
-     style={{marginTop:260}} >
-    
-
- 
 
       
     <View style={Styles.CampaignInfo}>
@@ -191,8 +206,11 @@ const Navigation = useNavigation();
           <Image source={require('../assets/sidearrow.png')} style={{height:16, width:16, tintColor:"#1E3A8A", marginLeft:-4, marginTop:2}}/>
         </View>
 
-        <View style={{flexDirection:"row", alignItems:"center", gap:5}}>
-          <Text style={{fontSize:9, textDecorationLine:"underline", fontStyle:"italic"}}>1 BTC @ Exchange rate of  USD 1,11,647.50</Text> <Image source={require('../assets/shreone.png')} style={{height:12, width:12}} />
+        <View style={{flexDirection:"row", alignItems:"center", gap:6}}>
+          <Text style={{fontSize:9, textDecorationLine:"underline", fontStyle:"italic"}}>1 BTC @ Exchange rate of  USD 1,11,647.50</Text>
+
+           <Share width={12} height={12}/>
+
         </View>
 
         </View>
@@ -211,7 +229,11 @@ const Navigation = useNavigation();
         
         
 
-        <TouchableOpacity style={{height:55, borderColor:"#1E3A8A", borderWidth:2, borderRadius:8, marginTop:20, justifyContent:"center", alignItems:"center", marginTop:40}}>
+        <TouchableOpacity
+        
+        onPress={() => navigation.navigate('Navbar', {screen: 'ExploreScreen',})}
+
+        style={{height:55, borderColor:"#1E3A8A", borderWidth:2, borderRadius:8, marginTop:20, justifyContent:"center", alignItems:"center", marginTop:40}}>
             <Text style={{color:"#1E3A8A"}}>More Campaign</Text>
         </TouchableOpacity>
 
@@ -235,14 +257,15 @@ export default DetailPage
 
 const Styles = {
 
-   container: {
-        
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-  },
+
+cardArea: {
+
+  paddingTop: 40,
+  marginTop:-58,
+},
 
 
-        AddCampaign: {
+    AddCampaign: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 52,
@@ -250,24 +273,24 @@ const Styles = {
     paddingLeft:20
     
   },
+
     image: {
-    height: 250,
+     height: 220,
     justifyContent: "flex-start",
   },
 
-  imageRadius: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-  },
 
-  CampaignInfo:{
-    margin:20,
-  },
+
+  CampaignInfo: {
+  marginHorizontal: 20,
+  marginTop:20,
   
-  CampaignInfos:{
-    padding:20,
-    marginTop:-20
-  },
+},
+
+CampaignInfos: {
+  paddingHorizontal: 20,
+  marginTop: 15,
+},
 
    card: {
     width: 75,
@@ -282,7 +305,7 @@ const Styles = {
   },
 
     imageNew: {
-    height: 75,
+    height: 80,
     
     justifyContent: "flex-end",
   },
@@ -302,11 +325,11 @@ const Styles = {
     textAlign: "center",
     fontSize: 8,
   },
-
   
-
-
-
-  
+  loadingCircle:{
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  }
 
 }

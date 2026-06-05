@@ -14,8 +14,10 @@ const CampaignsFinance = ({campaignId}) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(()=>{
-    if(!campaignId) return;
-
+    if (!campaignId) {
+    setLoading(false);
+    return;
+  }
     const unsubscribe = firestore()
     .collection('campaigns')
     .doc(campaignId)
@@ -29,9 +31,7 @@ const CampaignsFinance = ({campaignId}) => {
     return () => unsubscribe();
   }, [campaignId]);
 
-  if(loading){
-    return <ActivityIndicator size="large" />
-  }
+  
 
   const finance = details?.finance||{};
 
@@ -41,6 +41,7 @@ const financeData = [
     type: "currency",
     value: finance.currency || 'N/A',
   },
+
   {
     label: "Goal",
     value: `${finance.currency || ''} ${finance.goalCryptoAmount || 0} ⇄ $${finance.goalUsAmount || 0}`,
@@ -97,6 +98,12 @@ const financeData = [
             <Text style={Styles.value}>{item.value}</Text>
           </View>
         )}
+
+        
+
+
+
+
 
         {/* Platform Fee */}
         {item.type === "fee" && (
@@ -172,7 +179,7 @@ const Styles = {
   },
 
   link: {
-    color: "#2563EB",
+    color: "#ff0000",
     fontSize: 11,
   },
 

@@ -12,4 +12,5 @@ const CampaignSingleDetails = ({route, navigation}) => {
   )
 }
 
+
 export default CampaignSingleDetails

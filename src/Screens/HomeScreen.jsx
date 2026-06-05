@@ -1,5 +1,5 @@
-import { View, Text, Image, TouchableOpacity, FlatList, ScrollView } from 'react-native';
-import React, { Activity, useEffect, useState } from 'react';
+import { View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
 import HopeBell from '../assets/HopeBell.svg';
@@ -47,6 +47,7 @@ const HomeScreen = ({}) => {
     );
     return () => unsubscribe();
   }, []);
+  
 
 
 
