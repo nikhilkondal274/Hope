@@ -19,6 +19,7 @@ import HopeHomeTwo from '../assets/HopeHomeTwo.svg';
 
 
 
+
 const Tab = createBottomTabNavigator();
 
 export default function Navbar() {
@@ -34,6 +35,7 @@ export default function Navbar() {
       headerShown:false,
       tabBarActiveTintColor:'#1E3A8A',
       tabBarInactiveTintColor:'#7C7C7C',
+      tabBarHideOnKeyboard: true,
 
       tabBarStyle: {
           position: 'absolute',
@@ -41,6 +43,7 @@ export default function Navbar() {
           paddingBottom: 0,
           paddingTop: 5,
           elevation: 5,
+          
         },
 
         tabBarIcon: ({size, color, focused}) => {

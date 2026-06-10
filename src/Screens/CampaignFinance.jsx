@@ -41,10 +41,6 @@ import firestore from '@react-native-firebase/firestore';
     };
     
 
-     
-
-
-
   const [form, setForm] = useState({
   currency: '',
   goalCryptoAmount: '',
@@ -196,7 +192,7 @@ const handleChange = (key, value) => {
         style={{width:140,height:40, borderWidth:1,borderColor:"#C3C3C3", borderRadius:5,paddingHorizontal:12}}
         />
 
-      </View>
+      </View> 
 
 
 

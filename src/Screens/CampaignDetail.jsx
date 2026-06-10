@@ -67,7 +67,7 @@ const Navigation = useNavigation();
 
       
     <View style={Styles.CampaignInfo}>
-        <Text style={{fontSize:13, color:"#1E3A8A"}}>Campaigns Information </Text>
+        <Text style={{fontSize:13, color:"#1E3A8A"}}>Campaigns Information... </Text>
         <Text style={{fontSize:14,marginTop:6}}>Awareness of ecosystem </Text>
         
         <Text style={{fontSize:12,color:"#5A5555"}}>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu,  Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rho ...Read More</Text>

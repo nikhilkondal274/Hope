@@ -76,6 +76,18 @@ const Notification = [
     subtitle:'You were part of the top supporters for this campaign. Your kindness made a real change.',
     icon: RingBellIcon,
   },
+  {
+    id:'13',
+    title:'New Campaign',
+    subtitle:'New Campaign Live: Warm Meals for Homeless - 40 families need support.Tap to explore and help make a difference.',
+    icon: StopWatchIcon,
+  },
+  {
+    id:'14',
+    title:'Campaign',
+    subtitle:'You were part of the top supporters for this campaign. Your kindness made a real change.',
+    icon: RingBellIcon,
+  },
 
 ];
 
@@ -149,8 +161,8 @@ return(
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 50 }}
                    
-                    
                     />
+                    
                   </View>
 
 

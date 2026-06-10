@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, Image, TextInput } from 'react-native'
+import { View, Text, TouchableOpacity, Image, TextInput, StatusBar } from 'react-native'
 import React from 'react'
 import Icon from '../assets/calendar.svg'
 import StyleTabs from '../components/StyleTabs' 
@@ -10,6 +10,11 @@ const navigation = useNavigation();
 
   return (
     <View style={Styles.container}>
+      <StatusBar
+                  translucent={false}
+                  backgroundColor="#f5f1e600" 
+                  barStyle="dark-content"
+                />
       
 
       <View style={Styles.AddCampaign}>

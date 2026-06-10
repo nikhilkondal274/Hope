@@ -25,6 +25,7 @@ import SettingScreen from './src/Screens/SettingScreen'
 import EditAbleScreen from './src/Screens/EditAbleScreen'
 import ProfileScreen from './src/Screens/ProfileScreen'
 import CreateCampaignProfile from './src/Screens/CreateCampaignProfile'
+import DonationDone from './src/Screens/DonationDone'
 
 const Stack = createNativeStackNavigator()
 
@@ -56,6 +57,7 @@ const App = () => {
         <Stack.Screen name="EditAbleScreen" component={EditAbleScreen} />
         <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
         <Stack.Screen name="CreateCampaignProfile" component={CreateCampaignProfile} />
+        <Stack.Screen name="DonationDone" component={DonationDone} />
       </Stack.Navigator>
 
     </NavigationContainer>

@@ -204,7 +204,7 @@ const Styles = {
     borderRadius: 10,
     padding: 10,
     marginBottom: 10,
-    elevation: 2,
+    elevation: 1.5,
   },
   image: {
     width: 70,

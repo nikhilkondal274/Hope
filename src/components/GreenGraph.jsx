@@ -11,7 +11,7 @@ const GreenGraph = () => {
     labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"],
     datasets: [
       {
-        data: [20,40,30,35,55,75,60,55,75,95],
+        data: [2,4,30,35,55,75,60,55,75,95],
         color: () => "#3d9b2f",
         strokeWidth: 1
       }

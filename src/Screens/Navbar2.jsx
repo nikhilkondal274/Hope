@@ -63,6 +63,7 @@ const Navbar2 = () => {
         headerShown: false,
         tabBarActiveTintColor: '#1E3A8A',
         tabBarInactiveTintColor: '#7C7C7C',
+        tabBarHideOnKeyboard: true,
 
         tabBarStyle: {
           position: 'absolute',

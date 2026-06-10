@@ -254,7 +254,7 @@ const login = () => {
       </View>
 
       <TouchableOpacity style={Styles.continueBtn} onPress={login} >
-        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'bold', letterSpacing: 1}}>Login</Text>
+        <Text style={{color:'#ffffff', fontSize:12, fontWeight:'700', letterSpacing: 1}}>Login</Text>
       </TouchableOpacity>
 
       </View>
@@ -313,7 +313,7 @@ const Styles = {
 
   upperContainer: {
     backgroundColor: '#1E3A8A',
-    height:'270',
+    height:'250',
     width:'390',
     paddingTop:20,
   },
@@ -343,16 +343,16 @@ const Styles = {
     height:50,
     borderColor: '#C3C3C3',
     borderWidth:0.5,
-    borderRadius: 5,
-    paddingHorizontal: 10,
-    marginBottom: 10,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    marginBottom: 14,
   },
    inputPass:{
     height:50,
     borderColor: '#C3C3C3',
     borderWidth:0.5,
-    borderRadius: 5,
-    paddingHorizontal: 10,
+    borderRadius: 12,
+    paddingHorizontal: 14,
     
   },
 
@@ -377,12 +377,10 @@ const Styles = {
     width:320,
     backgroundColor:'#000000',
     marginTop:25,
-    borderRadius:5,
+    borderRadius:10,
     justifyContent:'center',
     margin:"auto",
     alignItems:'center',
-    
-    
   },
 
   containerLine: {

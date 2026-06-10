@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator, StatusBar } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import DonationCard from '../components/DonationCard';
 import { useNavigation } from '@react-navigation/native';
@@ -108,7 +108,15 @@ const HomeScreen = ({}) => {
 
 
   return (
+
+    
     <View style={Styles.container}>
+
+                <StatusBar
+            translucent={false}
+            backgroundColor="#f0f0f0" 
+            barStyle="dark-content"
+          />
       <View style={Styles.upperArea}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: '6' }}>
 
@@ -177,7 +185,7 @@ const HomeScreen = ({}) => {
 
       <View>
         <SearchBar onResults={setUsers} />
-        <FlatList
+        {/* <FlatList
             data={users.filter(item=> item && item.id && item.name)}
             keyExtractor={item => item.id}
             renderItem={({item}) => (
@@ -188,7 +196,7 @@ const HomeScreen = ({}) => {
                 <Text>{item.role}</Text>
               </View>
             )}
-          />
+          /> */}
       </View>
 
 
@@ -197,7 +205,7 @@ const HomeScreen = ({}) => {
         
         <Image
           source={require('../assets/frame.png')}
-          style={{ width: '100%', height: 160, marginTop: 10, borderRadius: 8 }}
+          style={{ width: '100%', height: 160, marginTop: 16, borderRadius: 8 }}
         />
 
         <View style={Styles.frameContent}>
@@ -245,6 +253,7 @@ const HomeScreen = ({}) => {
               const Icon = item.icon;
 
             return(
+              
 
             <View style={Styles.card}>
               <View style={Styles.rowTwo}>

@@ -5,9 +5,9 @@ import DonationDetailCard from '../components/DonationDetailCard'
 import React, { useState, useEffect } from 'react'
 import Share from '../assets/Share.svg'
 import BackBtn from '../assets/BackBtn.svg'
-import firestore from '@react-native-firebase/firestore';
+import firestore from '@react-native-firebase/firestore'
 import DonationPayCard from '../components/DonationPayCard'
-import { Shadow } from 'react-native-shadow-2';
+
 
 
 
@@ -39,7 +39,7 @@ const navigation = useNavigation();
   if (loading) {
     return (
       <View style={Styles.loadingCircle}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator color="#c7c7c7" size="large" />
       </View>
     );
   }
@@ -102,7 +102,7 @@ const navigation = useNavigation();
                           borderColor: '#c7c8c8',
                           justifyContent: 'center',
                           alignItems: 'center',
-                          backgroundColor:"#ffffff42"
+                          backgroundColor:"#ffffff34"
                         }}
                       >
                         <BackBtn height={16} width={16} />
@@ -133,7 +133,7 @@ const navigation = useNavigation();
 
                       
 
-                      <DonationPayCard item={campaign} />
+                      <DonationPayCard item={campaign}/>
                         
                        
                       
@@ -231,7 +231,7 @@ const navigation = useNavigation();
 
         <TouchableOpacity
         
-        onPress={() => navigation.navigate('Navbar', {screen: 'ExploreScreen',})}
+        onPress={() => navigation.navigate('Navbar', {screen: 'Explore',})}
 
         style={{height:55, borderColor:"#1E3A8A", borderWidth:2, borderRadius:8, marginTop:20, justifyContent:"center", alignItems:"center", marginTop:40}}>
             <Text style={{color:"#1E3A8A"}}>More Campaign</Text>
@@ -330,6 +330,7 @@ CampaignInfos: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    
   }
 
 }

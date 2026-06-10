@@ -1,16 +1,20 @@
-  import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
+  import { View, Text, Image, TouchableOpacity, TextInput, onlyProgress } from 'react-native';
   import CheckBox from '@react-native-community/checkbox';
   import ReShare from '../assets/ReShare.svg';
   import Bttcc from '../assets/Bttcc.svg';
   import Dollar from '../assets/Dollar.svg';
   import Donate from '../assets/Donate.svg';
   import React, { useState } from 'react';
+  import { Shadow } from "react-native-shadow-2";
+  import { useNavigation } from '@react-navigation/native';
 
 
 
   
 
-  const DonationPayCard = ({ item, onlyProgress = false }) => {
+  const DonationPayCard = ({ item}) => {
+
+    const navigation = useNavigation();
     const [remember, setRemember] = useState(false);
 
     const finance = item?.finance || {};
@@ -23,6 +27,12 @@
       goal > 0 ? Math.min((raised / goal) * 100, 100) : 0;
 
     return (
+
+      <Shadow distance={10} 
+      startColor="rgba(0,0,0,0.08)" 
+      offset={[19,2]} 
+      corners={true}>
+
       <View style={Styles.container}>
         <View style={Styles.DonationCard}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -66,7 +76,8 @@
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 }}>
               <View style={Styles.cryptoInput}>
                 <Bttcc width={18} height={18} />
-                <TextInput placeholder="0.08228809" />
+                <TextInput 
+                placeholder="0.08228809" />
               </View>
 
               <ReShare width={18} height={18} />
@@ -89,13 +100,16 @@
               </Text>
             </View>
 
-            <TouchableOpacity style={Styles.donateButton}>
+            <TouchableOpacity
+              onPress={()=> navigation.navigate('DonationDone')}
+            style={Styles.donateButton}>
               <Donate width={24} height={24} />
               <Text>Donate Now</Text>
             </TouchableOpacity>
           </View>
         )}
       </View>
+      </Shadow>
     );
   };
 
@@ -105,17 +119,16 @@
 
     container: {
   
-  borderRadius: 12,
 
-  shadowColor: '#000',
-  shadowOffset: {
-    width: 0,
-    height: 4,
-  },
-  shadowOpacity: 0.08,
-  shadowRadius: 16,
+  // shadowColor: '#00000044',
+  // shadowOffset: {
+  //   width: 0,
+  //   height: 2,
+  // },
+  // shadowOpacity: 0.04,
+  // shadowRadius: 24,
 
-  elevation: 28,
+  // elevation:28,
 },
 
 
@@ -177,10 +190,12 @@
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      backgroundColor: '#D4E1FF',
+      backgroundColor: '#d4e1ff4c',
+      borderColor: '#d4e1ff92',
+      borderWidth: 1,
       borderRadius: 8,
       paddingHorizontal: 10,
-      width: 100,
+      width: 120,
     },
 
     donateButton: {
