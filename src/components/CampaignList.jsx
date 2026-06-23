@@ -121,9 +121,7 @@ useEffect(() => {
       <TouchableOpacity style={Styles.renderCampaignCard}
       onPress={()=> {
         navigation.navigate("CampaignSingleDetails", { 
-          campaignId : item.id,})
-
-      }}>
+          campaignId : item.id,})}}>
 
         <Image source={{uri: item.gallery?.images?.[0]}}
         style={Styles.image} />
@@ -185,7 +183,7 @@ useEffect(() => {
           <Text style={Styles.emptyText}>No campaigns available.</Text>
         }
         
-      />
+      />  
     </View> 
 
    
@@ -204,8 +202,9 @@ const Styles = {
     borderRadius: 10,
     padding: 10,
     marginBottom: 10,
-    elevation: 1.5,
+    elevation: 1,
   },
+  
   image: {
     width: 70,
     height: 70,

@@ -1,4 +1,4 @@
-import { View, Text,StatusBar, ImageBackground, Image, TouchableOpacity } from 'react-native'
+import { View, Text,StatusBar, ImageBackground, Image, TouchableOpacity, ActivityIndicator } from 'react-native'
 import Share from '../assets/Share.svg'
 import FaceBook from '../assets/FaceBook.svg'
 import InstaGram from '../assets/InstaGram.svg'
@@ -6,10 +6,45 @@ import TwitteR from '../assets/TwitteR.svg'
 import ShareTwo from '../assets/ShareTwo.svg'
 import BackIcon from '../assets/BackIcon.svg'
 import DonationHand from '../assets/DonationHand.svg'
+import { useState, useEffect } from 'react'
+import firestore from '@react-native-firebase/firestore';
+import { useNavigation } from '@react-navigation/native'
 
-import React from 'react'
 
-const DonationDone = () => {
+const DonationDone = ({route}) => {
+
+  const {campaignId} = route.params;
+
+  const [campaign, setCampaign] = useState(null)
+  const [loading, setLoading] = useState(true);
+  const navigation = useNavigation();
+
+
+  
+  useEffect (()=>{
+    const unsubscribe = firestore()
+    .collection('donations')
+    .doc(campaignId)
+    .onSnapshot(doc => {
+      if(doc.exists){
+        setCampaign({id: doc.id, ...doc.data(),
+
+        });
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [campaignId]);
+
+  if (loading){
+    return(
+      <View style={Styles.loadingCircle}>
+              <ActivityIndicator color="#c7c7c7" size="large" />
+            </View>
+    );
+  }
+
+
   return (
     <View style={Styles.container}>
 
@@ -24,7 +59,7 @@ const DonationDone = () => {
         <View style={Styles.UpperSection}>
         <Image  source={require("../assets/Tick.png")} style={Styles.tickImage} />
         <Text style={Styles.thankYouText}>Thank You for Donation!</Text>
-        <Text style={Styles.descriptionText}>You generously donated 5 BTC (≈ $451765) to the Food Campaign, helping provide meals to those in need.</Text>
+        <Text style={Styles.descriptionText}>You generously donated <Text style={{fontWeight:"700", fontSize:14}} > {campaign.finance?.goalCryptoAmount} BTC ${campaign.finance?.goalUsAmount} </Text> to the Food Campaign, helping provide meals to those in need.</Text>
         </View>
 
          <View style={Styles.SecondSection}>
@@ -53,12 +88,16 @@ const DonationDone = () => {
         <View style={Styles.Buttons}>
 
         <TouchableOpacity style={Styles.btnOne}>
-        < BackIcon /><Text style={{color:"#1E3A8A", fontWeight:"700"}}>Back to Campaign</Text>
+        <BackIcon color="#1E3A8A" width={14} height={14} /><Text style={{color:"#1E3A8A", fontWeight:"700"}}>Back to Campaign</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={Styles.btnTwo}>
+        <TouchableOpacity
+        
+        onPress={()=>navigation.navigate('Navbar', {screen:'Donation',})}
+
+        style={Styles.btnTwo}>
         < DonationHand width={24} height={24} /><Text style={{color:"#fff", fontWeight:"700"}}>My Donations</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> 
 
         </View>
       
@@ -92,7 +131,7 @@ const Styles ={
   },
 
   thankYouText:{
-    fontSize:26,
+    fontSize:22,
     fontWeight:"700",
     color:"#222",
     marginTop:12,
@@ -100,7 +139,7 @@ const Styles ={
   },
 
   descriptionText:{
-    fontSize:13,
+    fontSize:12,
     color:"#2e2e2e",
     textAlign:"center",
     marginTop:4,
@@ -160,7 +199,7 @@ const Styles ={
     width:"100%",
     height:54,
     borderColor:"#1E3A8A",
-    borderWidth:1,
+    borderWidth:0.5,
     borderRadius:5,
     flexDirection:"row",
     justifyContent:"center",

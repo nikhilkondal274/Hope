@@ -86,7 +86,7 @@ const handleChange = (key, value) => {
           endDate: form.endDate,
           walletAddress: form.walletAddress,
           publishAutomatically: form.publishAutomatically,
-          raisedAmount: 10,
+          raisedAmount: 50,
         },
 
         status: 'active',

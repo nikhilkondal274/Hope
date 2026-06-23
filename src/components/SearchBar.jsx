@@ -40,7 +40,8 @@ const SearchBar = ({onResults}) => {
       }
     });
 
-    const filteredResults = results.filter(item => item && item.id && item.name);
+    const filteredResults = results.filter
+    (item => item && item.id && item.name);
 
     onResults && onResults(filteredResults);
   };
@@ -49,7 +50,7 @@ const SearchBar = ({onResults}) => {
     <View style={Styles.searchBar}>
       <TextInput
         placeholder="Search campaign, donor, name or uid"
-        value={text}
+       
         onChangeText={searchUser}
         style={Styles.input}
       />

@@ -1,17 +1,26 @@
-import { View, Text, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, Image, TextInput, ScrollView, StatusBar } from 'react-native';
 import React from 'react';
 import Icon from '../assets/calendar.svg'
 import DonationCard from '../components/DonationCard';
+import { useNavigation } from '@react-navigation/native';
 
 
 const DonationScreen = () => {
+
+  const navigation = useNavigation();
   return (
 
+    
     <View style={Styles.container}>
+      <StatusBar
+                  translucent={false}
+                  backgroundColor="#f0f0f0" 
+                  barStyle="dark-content"
+                />
 
       <View style={Styles.AddCampaign}>
         <TouchableOpacity
-          onPress={() => Navigation.goBack()}
+          onPress={() => navigation.goBack()}
           style={{
             height: 38,
             width: 38,
@@ -52,18 +61,10 @@ const DonationScreen = () => {
       
                         </View>
 
-                        <ScrollView 
-                        showsVerticalScrollIndicator={false}
-                        >
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                          <DonationCard/>
-                        </ScrollView>
+                          <DonationCard  onCardPress={(item) => navigation.navigate("DonationDetail", { item })}  />
+                       
+                         
+                       
 
     </View>
 
@@ -76,6 +77,9 @@ const Styles = {
 
   container:{
     padding:20,
+    flex:1,
+    marginBottom:50,
+     
   },
 
   AddCampaign: {

@@ -1,54 +1,166 @@
-import { View, Text, Image } from 'react-native'
-import React from 'react'
+import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native'
+import React, { useEffect } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { useState } from 'react';
+import firestore from '@react-native-firebase/firestore';
+
+
+
+
 
 const DonationCard = () => {
+
+    
+
+const [donations, setDonations] = useState([]);
+
+
+    const navigation = useNavigation();
+
+    useEffect(()=> {
+        getTopDonations();
+    }, []);
+
+    const getTopDonations = async()=>{
+        try{
+            const snapshot = await firestore()
+        .collection('campaigns')
+        .orderBy('finance.raisedAmount', 'desc')
+        .limit(5)
+        .get();
+
+      const data = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+
+      setDonations(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+   const renderDonation = ({item}) => {
+
+    
+
+    const isCompleted = item.status === 'Completed';
+
   return (
+    
+      <TouchableOpacity
+      onPress={()=> {
+        navigation.navigate("DonationDetail", { 
+          campaignId : item.id,})}}
+      
 
-    <View style={Styles.container}>
 
-        <View style={Styles.cardOne}>
-        <View>
-            <Image source={require('../assets/child.png')} style={{}} />
-        </View>
+        style={{
+          flexDirection: 'row', borderWidth: 1, borderColor: '#D9E2FF', borderRadius: 12, 
+          padding: 10, marginBottom: 10, backgroundColor: '#fff', }}>
+        
+      <Image source={{uri: item.gallery?.images?.[2]}}
+              style={Styles.image} />
 
-        <View style={Styles.cardInfo}>
+        <View style={{flex: 1, justifyContent:"center" }}>
+          
+          <Text
+            numberOfLines={1}
+            style={{ fontSize: 15, fontWeight: '600', color: '#222',}}>{item.information?.name} </Text>
 
-            <Text style={{fontSize:12}}>Donate for poor peoples Nutrition And {"\n"}Food Security.</Text>
+          <View
+          
+            style={{ height: 1, backgroundColor: '#E5E7EB', marginVertical: 8,}}/>
+
+          <Text
+            style={{ color: '#9CA3AF', fontSize: 12, }}>
+            Amount
+          </Text>
+
+          <View
+            style={{
+              flexDirection: 'row', justifyContent: 'space-between'}}>
             
-            <View style={{height: 1, backgroundColor: '#ededed', width:210, marginTop:8}}/>
+            <View style={{flexDirection: 'row', alignItems: 'center',}} >
 
-            <View style={{marginTop:8}}>
-            <Text style={{fontSize:10, color:'#919191'}}>Amount</Text>
-           <View style={{flexDirection:'row'}}> 
-          <Text style={{fontSize:11, color:'#1E3A8A'}}>$310.39  </Text>
-           <Text style={{fontSize:11, color:'#F7931A'}}>(BNB0.346)</Text>
+              <View style={Styles.bnb}   >
+  <Text
+    style={{
+      color: '#1E3A8A',
+      fontWeight: '700',
+      fontSize:13,
+    }}>
+    ${item.finance?.raisedAmount || 0}
+  </Text>
 
+  <Text
+    style={{
+      fontSize: 10,
+      color: '#F59E0B',
+      
+    }}>
+        (BNB {String(item.finance?.goalCryptoAmount || 0).trim()})
+  </Text>
+</View>
+              
+            </View>
 
-            <View style={{flexDirection:'row', alignItems:'center', gap:4, marginLeft:"auto",}}>
-           <View style={{height:16, width:16, borderWidth:4, borderColor:'#08D43F', borderRadius:10}}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+              
+              <View
+              style={{
+                width: 12,
+                height: 12,
+                borderWidth:3,
+                borderColor:"#08D43F",
+                borderRadius: 10,
+                marginRight: 5,
+                backgroundColor:
+                item.status === 'active'
+                  ? '#ffff'
+                  : item.status === 'completed'
+                  ? '#3B82F6'
+                  : '#F59E0B'
+              }}
+            />
+
+              <Text
+                style={{
+                  fontSize: 10,
+                }}>
+                {item.status}
+              </Text>
+            </View>
+
             
-        </View><Text style={{fontSize:12}}>Completed</Text>
+          </View>
+
 
         </View>
-           
-           </View>
+      </TouchableOpacity>
+    );
+  };
 
 
-           
-        </View>
-
+  return (
+    <View style={{marginTop:10, flex:1,}}>
+      
+      <FlatList
+        data={donations}
+        renderItem={renderDonation}
+        keyExtractor={item => item.id}
+        showsVerticalScrollIndicator={false}
         
-
-        </View>
-
-        
-
-        </View>
-
-        
+      />
       
     </View>
-  )
+  );
+  
+
 }
 
 export default DonationCard
@@ -61,7 +173,8 @@ const Styles = {
         borderColor: '#D4E1FF',
         borderRadius: 8,
         padding: 10,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#ffffffb4',
+        elevation: 0.8,
     },
 
     cardInfo:{
@@ -72,7 +185,23 @@ const Styles = {
         flexDirection:'row',
         
         
-    }
+    },
+
+     image: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+  
+  bnb:{
+    color: '#F59E0B',
+     fontSize: 10,
+     flexDirection:"row",
+     alignItems:"center",
+     gap:4,
+
+  }
 }
 
   

@@ -118,9 +118,9 @@ const navigation = useNavigation();
                         <Text style={{fontSize:16, fontWeight:"bold", color:"#39DD62",right:6}}>  BTC {campaign?.finance?.raisedAmount ?? 0}  </Text>
                     </View>
                     
-                    <TouchableOpacity style={{position:"absolute", bottom:30, right:20, paddingHorizontal:10, backgroundColor:"#39dd62af", paddingVertical:6, borderRadius:4}}>
+                    <TouchableOpacity style={{position:"absolute", bottom:30, right:20, paddingHorizontal:10, backgroundColor:"#f7941aa2", paddingVertical:6, borderRadius:4}}>
 
-                        <Text style={{color:"#fff"}}>Completed</Text>
+                        <Text style={{color:"#fff", fontSize:13}}> 9 Days Left</Text>
                     </TouchableOpacity>
 
 
@@ -133,7 +133,8 @@ const navigation = useNavigation();
 
                       
 
-                      <DonationPayCard item={campaign}/>
+                      <DonationPayCard item={campaign}
+                      route={route}/>
                         
                        
                       
@@ -245,6 +246,7 @@ const navigation = useNavigation();
     </View>
     
 </ScrollView>
+
 
 
 

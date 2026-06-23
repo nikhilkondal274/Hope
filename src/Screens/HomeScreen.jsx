@@ -94,6 +94,14 @@ const HomeScreen = ({}) => {
       price: '$28,291',
       icon: Eth,
     },
+     {
+      id: '4',
+      name: 'Binance',
+      short: 'BNB',
+      value: '648.973',
+      price: '$28,291',
+      icon: BBinn,
+    },
   ];
 
 
@@ -184,7 +192,13 @@ const HomeScreen = ({}) => {
       
 
       <View>
-        <SearchBar onResults={setUsers} />
+        <SearchBar
+       
+        onResults={data => {
+        setUsers(data);
+          }} />
+
+
         {/* <FlatList
             data={users.filter(item=> item && item.id && item.name)}
             keyExtractor={item => item.id}
@@ -226,11 +240,14 @@ const HomeScreen = ({}) => {
             paddingVertical: 8,
             paddingHorizontal: 12,
             borderRadius: 5,
-          }}
-        >
+          }}>
+
+
+
           <Text style={{ color: 'white', fontSize: 10, fontWeight: '600' }}>
             Donate Now
           </Text>
+          
         </TouchableOpacity>
       </View>
 
@@ -283,12 +300,8 @@ const HomeScreen = ({}) => {
           Top 5 spending donations
         </Text>
 
-        <DonationCard  />
-        <DonationCard/>
-        <DonationCard/>
-        <DonationCard/>
-        <DonationCard/>
-        <DonationCard/>
+        <DonationCard />
+        
 
 
 
